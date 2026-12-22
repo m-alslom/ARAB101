@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اللغة العربية ١">
+<meta name="theme-color" content="#ffffff">
+<title>اللغة العربية ١</title>
+<style>
+:root{
+  --bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;
+  --pri:#4f46e5;--pri2:#eef2ff;--ok:#16a34a;--ok2:#dcfce7;--bad:#dc2626;--bad2:#fee2e2;--side2:#f1f5f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+html{color-scheme:light}
+body{font-family:"Segoe UI",-apple-system,system-ui,Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:2;font-size:17.5px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+/* layout */
+#side{position:fixed;top:0;right:0;width:310px;height:100vh;background:#fff;color:#334155;overflow-y:auto;border-left:1px solid var(--line);z-index:20;transition:transform .25s}
+#main{margin-right:310px;min-height:100vh}
+#topbar{display:none;position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;align-items:center;gap:10px}
+#topbar button{background:#e2e8f0;color:var(--ink);border:0;border-radius:8px;padding:4px 12px;font-size:18px;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:28px 26px 80px}
+@media(max-width:900px){
+  #side{transform:translateX(100%);visibility:hidden} body.nav #side{transform:none;visibility:visible;box-shadow:-10px 0 30px #0006}
+  #main{margin-right:0} #topbar{display:flex} .wrap{padding:18px 14px 70px}
+}
+/* sidebar */
+.brand{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.brand b{display:block;font-size:20px;line-height:1.5}
+.brand small{color:var(--mute)}
+.pbar{position:relative;height:10px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:8px}
+.pbar:before,.pbar:after{content:"";position:absolute;top:0;bottom:0;right:0;border-radius:9px;transition:width .4s}
+.pbar:before{width:var(--p,0%);background:#b5ebc8}
+.pbar:after{width:var(--a,0%);background:linear-gradient(270deg,#22c55e,#16a34a)}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;background:conic-gradient(#16a34a var(--a,0%),#b5ebc8 0 var(--p,0%),#dbe2ea 0);-webkit-mask:radial-gradient(circle,#0000 5.5px,#000 6px);mask:radial-gradient(circle,#0000 5.5px,#000 6px)}
+.pct{font-weight:700;color:#15803d}
+.navhome{display:flex;gap:8px;align-items:center;margin:10px 12px 4px;padding:7px 12px;border-radius:10px;color:var(--ink);font-weight:600}
+.navhome.act{background:var(--side2)}
+@media(hover:hover){.navhome:hover{background:var(--side2)}}
+.chap{margin:6px 10px}
+.chap>summary{list-style:none;cursor:pointer;padding:9px 12px;background:var(--side2);border-radius:12px;display:flex;align-items:center;gap:10px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap .cn{flex:none;width:32px;height:32px;border-radius:9px;background:#e0e7ff;color:#3730a3;display:grid;place-items:center;font-weight:700;font-size:15px}
+.chap .cn.full{background:var(--ok);color:#fff}
+.chap .ct{flex:1;min-width:0}
+.chap .ct b{display:block;color:var(--ink);font-size:15px;line-height:1.6}
+.chap .ct small{color:var(--mute);font-size:12.5px;display:block;line-height:1.5}
+.les{display:flex;align-items:center;gap:9px;padding:6px 10px;margin:3px 0 3px 4px;border-radius:9px;font-size:14.5px;line-height:1.6;color:#334155;border-right:3px solid transparent}
+@media(hover:hover){.les:hover{background:#f1f5f9}}
+.les.act{background:#e0e7ff;color:#3730a3;border-right-color:#4f46e5;font-weight:600}
+.les .ln{flex:none;font-weight:700;min-width:30px}
+/* content */
+h1,h2,h3,h4{line-height:1.6}
+.k{font-weight:700;color:#3730a3;background:#eef2ff;border:1px solid #e0e7ff;padding:0 .4em;border-radius:6px}
+.r{color:#dc2626;font-weight:700}.g{color:#15803d;font-weight:700}.b{color:#1d4ed8;font-weight:700}.o{color:#c2410c;font-weight:700}
+.sec-h{display:flex;align-items:center;gap:10px;margin:30px 0 8px}
+.sec-h .ic{width:40px;height:40px;border-radius:11px;background:var(--pri2);display:grid;place-items:center;font-size:20px;flex:none}
+.sec-h h2{margin:0;font-size:22px}
+.sec-h h2 small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+ul.pts{padding-right:24px;margin:8px 0}
+ul.pts li{margin:4px 0}
+ul.pts li::marker{color:var(--pri)}
+.grid{display:grid;gap:14px;margin:14px 0}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media(min-width:761px) and (max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;border-top:4px solid #6366f1}
+.tile h4{margin:0 0 4px;font-size:18px}
+.tile p{margin:0}
+.tile.c2{border-top-color:#0ea5e9}.tile.c3{border-top-color:#10b981}.tile.c4{border-top-color:#f59e0b}.tile.c5{border-top-color:#ef4444}.tile.c6{border-top-color:#a855f7}
+.call{border-radius:14px;padding:12px 16px;margin:14px 0;border:1px solid;display:flex;gap:12px;align-items:flex-start}
+.call .ci{font-size:22px;line-height:1.6}
+.call>div{flex:1;min-width:0}
+.call b.ct{display:block}
+.call.key{background:#eef2ff;border-color:#c7d2fe}
+.call.tip{background:#ecfdf5;border-color:#a7f3d0}
+.call.warn{background:#fff7ed;border-color:#fed7aa}
+.rule{text-align:center;background:linear-gradient(180deg,#fffbeb,#fff7ed);border:1px solid #fcd34d;border-right:5px solid #f59e0b;border-radius:12px;padding:12px 10px;margin:14px 0;font-size:1.13em;font-weight:700}
+.rule .fl{display:block;font-size:13px;color:#92400e;font-weight:600}
+.exs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.exs span.x{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+table.t th{background:#e0e7ff;color:#1e1b4b;font-weight:700;padding:9px 12px;text-align:right}
+table.t td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:#f8fafc}
+.tscroll{overflow-x:auto}
+/* tree */
+.tree{margin:18px 0}
+.tree .root{width:max-content;max-width:100%;margin:0 auto;background:var(--pri);color:#fff;font-weight:700;border-radius:12px;padding:6px 26px;font-size:18px}
+.tree .stem{width:2px;height:18px;background:#a5b4fc;margin:0 auto}
+.tree .brs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.tree .br{position:relative;padding:18px 6px 0}
+.tree .br:before{content:"";position:absolute;top:0;right:0;left:0;height:2px;background:#a5b4fc}
+.tree .br:first-child:before{right:50%}.tree .br:last-child:before{left:50%}
+.tree .br:after{content:"";position:absolute;top:0;right:50%;width:2px;height:18px;background:#a5b4fc}
+.tree .bx{background:#fff;border:1px solid var(--line);border-top:4px solid #6366f1;border-radius:12px;padding:8px 10px;text-align:center;height:100%;line-height:1.85}
+.tree .bx b.h{display:block;font-size:18px}
+.tree .br:nth-child(2) .bx{border-top-color:#0ea5e9}.tree .br:nth-child(3) .bx{border-top-color:#10b981}.tree .br:nth-child(4) .bx{border-top-color:#f59e0b}
+@media(max-width:700px){.tree .brs{display:block}.tree .br{padding:10px 0 0}.tree .br:before,.tree .br:after{display:none}.tree .bx{height:auto}}
+/* number grid */
+.ng{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0}
+.ng i{font-style:normal;text-align:center;border-radius:8px;padding:3px 0;font-weight:700;background:var(--c)}
+.lg{display:grid;gap:8px}
+.lg div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.lg div:before{content:"";flex:none;width:22px;height:22px;border-radius:6px;background:var(--c);margin-top:7px}
+@media(max-width:600px){.ng{gap:3px;font-size:14px}}
+/* lesson header */
+.crumb{color:var(--mute);font-size:15px}
+.lhead{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;color:#1e1b4b;border-radius:20px;padding:20px 26px;margin:10px 0 8px;position:relative}
+.lhead h1{margin:0;font-size:29px}
+.lhead .num{font-size:15px;font-weight:600;opacity:.85}
+.lhead .ar{font-size:15px;opacity:.85}
+.lhead .pl{display:flex;align-items:center;gap:12px;margin-top:8px}.lhead .pl .pbar{flex:1;margin:0;background:#dfe3f5}
+.donebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:26px 0 10px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.btn{border:0;border-radius:12px;padding:8px 18px;font-size:16px;font-weight:700;cursor:pointer;display:inline-block}
+.btn.nav{background:#e2e8f0;color:#1e293b}
+@media(hover:hover){.btn.nav:hover{background:#cbd5e1}}
+.btn.sm{padding:4px 12px;font-size:14px;background:#e2e8f0;color:#1e293b}
+/* quiz */
+.qzh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.score{font-weight:700;color:var(--pri)}
+.qq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0}
+.qq .meta{display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;border-radius:99px;padding:0 11px;background:#f1f5f9;color:#475569}
+.tag.bx{background:#e0e7ff;color:#3730a3}.tag.b1{background:#fde68a;color:#78350f}.tag.b2{background:#d1fae5;color:#065f46}
+.qtext{font-weight:650;font-size:18.5px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;font-size:17.5px;line-height:1.8;color:var(--ink);width:100%}
+@media(hover:hover){.opt:hover{border-color:#a5b4fc;background:#eef2ff}}
+.opt .L{flex:none;width:30px;height:30px;border-radius:8px;background:#e2e8f0;display:grid;place-items:center;font-weight:700;font-size:15px}
+.opt.right{background:var(--ok2);border-color:var(--ok)}.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad2);border-color:var(--bad)}.opt.wrong .L{background:var(--bad);color:#fff}
+.answered .opt{cursor:default}
+.answered .opt:not(.right):not(.wrong){opacity:.6}
+.exp{display:none;margin-top:10px;padding:8px 14px;border-radius:12px;background:#f8fafc;border-right:4px solid var(--pri)}
+.answered .exp{display:block}
+.exp .vd{font-weight:800;display:block}.exp .vd.ok{color:var(--ok)}.exp .vd.no{color:var(--bad)}
+/* home */
+.hero{background:linear-gradient(135deg,#eef2ff,#faf5ff);border:1px solid #e0e7ff;border-radius:22px;padding:24px 28px}
+.hero h1{margin:0;font-size:31px}
+.hero p{margin:4px 0 0}
+.big{font-size:38px;font-weight:800;line-height:1.2}
+.chcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.chcard .top{display:flex;gap:12px;align-items:center}
+.chcard .cn{width:46px;height:46px;border-radius:13px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.chcard .cn.full{background:var(--ok);color:#fff}
+.chcard .top b{font-size:20px}
+.row{display:flex;gap:10px;align-items:center;padding:4px 8px;border-radius:8px;font-size:16.5px;line-height:1.8}
+@media(hover:hover){.row:hover{background:#eef2ff}}
+.row .n{font-weight:700;color:var(--pri);min-width:34px}
+.row .tt{flex:1}
+.row small{color:var(--mute);white-space:nowrap}
+/* training */
+.back{border:1px solid var(--line);background:#fff;color:#334155;border-radius:10px;padding:2px 14px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
+@media(hover:hover){.back:hover{background:#eef2ff;border-color:#a5b4fc}}
+.brand .back{margin:0 0 8px}
+@media(min-width:901px){.brand .back.only{display:none}}
+.navt{margin:14px 20px 2px;font-size:13px;font-weight:700;color:var(--mute)}
+.navhome.tr{margin:2px 12px;padding:5px 12px}
+.navhome.act{background:#e0e7ff;color:#3730a3}
+.tcard{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+@media(hover:hover){.tcard:hover,.pick:hover{border-color:#a5b4fc;box-shadow:0 6px 18px #0f172a12}}
+.tcard b{font-size:20px;display:block}.tcard small{color:var(--mute);display:block}
+.pick{display:block}
+.btn.go{background:var(--pri);color:#fff;font-size:17px;padding:8px 26px}
+.btn:disabled{opacity:.45;cursor:default}
+.tag.again{background:#fee2e2;color:#991b1b}
+.opt.sel{border-color:var(--pri);background:#e0e7ff}.opt.sel .L{background:var(--pri);color:#fff}
+.chkbar{display:flex;align-items:center;gap:16px;margin-top:14px}
+.fin{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:16px 0}
+.fin .em{font-size:44px;line-height:1.4}.fin h2{margin:0}.fin p{margin:6px 0 12px}.fin .pbar{max-width:420px;margin:10px auto}
+dialog{border:0;border-radius:18px;padding:22px 24px;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 60px #0005;font-size:17.5px}
+dialog::backdrop{background:#0f172a80}
+dialog h2{margin:0 0 4px;font-size:21px}dialog p{margin:0 0 16px}
+dialog .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn.dng{background:var(--bad);color:#fff}
+.board{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin:16px 0}
+.board svg{display:block;width:100%;height:auto}
+.pc path{stroke:#fff;stroke-width:2;cursor:pointer;transition:fill-opacity .2s}
+.pc text{pointer-events:none}
+@media(hover:hover){.pc:hover path{fill-opacity:.82}}
+.pc.on path{fill-opacity:0;stroke-opacity:.35}
+@media(hover:hover){.pc.on:hover path{fill-opacity:.15}}
+.pc:focus-visible path{stroke:#facc15;stroke-width:6}
+.game{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.game.ok{border-color:#86efac;background:#f7fff9}
+.game>.fin{border:0;margin:0}
+.gt{font-weight:700;font-size:19px;margin-bottom:12px}
+.gm{min-height:36px;margin-top:12px;color:var(--mute)}.gm.g{color:#15803d}.gm.r{color:#dc2626}
+.tk{background:#fff;border:2px solid #c7d2fe;border-radius:12px;padding:4px 16px;font-size:18px;line-height:1.9;color:var(--ink);cursor:pointer}
+@media(hover:hover){.tk:hover:not(:disabled){background:#eef2ff}}
+.tk.sel{border-color:var(--pri);background:#e0e7ff}
+.tk:disabled{cursor:default}.tk.hit{background:var(--ok2);border-color:var(--ok)}.tk.bad{background:var(--bad2);border-color:#fca5a5;opacity:.7}
+.pool,.hunt{display:flex;flex-wrap:wrap;gap:10px;min-height:50px}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.bk{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;min-height:120px;padding:8px;cursor:pointer}
+.bk.ov{border-color:var(--pri);background:#eef2ff}
+@media(hover:hover){.bk:hover{border-color:var(--pri);background:#eef2ff}}
+.bh{display:block;width:100%;border:0;background:#e0e7ff;color:#1e1b4b;border-radius:9px;font-weight:700;font-size:17px;line-height:1.9;cursor:pointer}
+.bk .in{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bk .tk{background:var(--ok2);border-color:#86efac;font-size:16px;padding:0 10px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:16px}.col{display:grid;gap:10px}.match .tk{position:relative;width:100%}
+.no{position:absolute;top:-9px;left:-6px;background:var(--ok);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;font-size:13px;text-align:center}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd{height:86px;border:0;border-radius:14px;background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;font-size:22px;font-weight:700;cursor:pointer;padding:4px}
+.cd.up{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #a5b4fc}.cd.hit{background:var(--ok2);box-shadow:inset 0 0 0 2px var(--ok)}
+.line{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;border-bottom:3px solid #c7d2fe;padding:6px;margin-bottom:16px}
+.dials{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:6px 0 18px}
+.lock{text-align:center}.pre{font-size:24px;font-weight:700}
+.dl{background:#1e1b4b;border-radius:16px;padding:6px;min-width:130px}
+.dv{background:#fff;border-radius:10px;font-size:22px;font-weight:700;padding:4px 12px;margin:4px 0}
+.da{display:block;width:100%;border:0;background:none;color:#c7d2fe;font-size:18px;cursor:pointer;line-height:1.6}
+.pop{text-align:center}.pq{font-size:27px;font-weight:700;margin:6px 0 10px}
+.bls{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;background:linear-gradient(#e0f2fe,#fff);border-radius:16px;padding:24px 10px 34px}
+.bl{position:relative;width:128px;height:146px;border:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;color:#fff;font-size:20px;font-weight:700;cursor:pointer;animation:fl 3.6s ease-in-out infinite;transition:opacity .3s,scale .3s}
+.bl:after{content:"";position:absolute;bottom:-20px;right:50%;width:2px;height:20px;background:#94a3b8}
+.bl.c0{background:#db2777}.bl.c1{background:#0369a1}.bl.c2{background:#b45309}.bl.c3{background:#6d28d9}
+.bl.gone{opacity:.12;scale:.5}.bl.win{background:#15803d;scale:1.1}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@keyframes shk{25%{transform:translateX(7px)}50%{transform:translateX(-7px)}75%{transform:translateX(5px)}}
+.shake{animation:shk .35s}
+@media(max-width:600px){.mem{grid-template-columns:repeat(3,1fr)}.cd{font-size:18px}.bl{width:98px;height:114px;font-size:17px}.bks{grid-template-columns:1fr 1fr}.dl{min-width:100px}.match{gap:8px}.match .tk{padding:4px 8px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bl,.shake{animation:none}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+
+.uni{font-size:19px;font-weight:600;color:#3730a3;margin-bottom:8px}
+.ainote{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:8px 14px;font-size:16px}
+/* iPhone و iPad */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+button,a,summary,.bk{touch-action:manipulation}
+button,summary,.board{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#side{height:100dvh;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-right:env(safe-area-inset-right);width:calc(310px + env(safe-area-inset-right))}
+#main{min-height:100dvh}
+@media(min-width:901px){#main{margin-right:calc(310px + env(safe-area-inset-right))}.wrap{padding-top:calc(28px + env(safe-area-inset-top));padding-left:calc(26px + env(safe-area-inset-left))}}
+@media(max-width:900px){
+  #topbar{padding-top:calc(10px + env(safe-area-inset-top));padding-right:calc(14px + env(safe-area-inset-right))}
+  .wrap{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right));padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  body.nav{overflow:hidden}
+}
+@media(pointer:coarse){
+  .back,.btn,#topbar button{min-height:44px}#topbar button{min-width:48px}
+  a.btn{display:inline-flex;align-items:center;justify-content:center}
+  .les,.row,.navhome{min-height:44px}.da{min-height:44px}.tk,.opt,.bh{min-height:46px}
+}
+</style>
+</head>
+<body>
+<div id="topbar"><button aria-label="القائمة" onclick="document.body.classList.toggle('nav')">☰</button><b>اللغة العربية ١</b></div>
+<aside id="side"></aside>
+<dialog id="leave" aria-labelledby="lvh"><h2 id="lvh">⚠️ هل تريد مغادرة الاختبار؟</h2><p id="lvt"></p><div class="btns"><button class="btn go" onclick="this.closest('dialog').close()">أكمل الاختبار</button><button class="btn dng" id="lvgo">غادر وارصد الدرجة</button></div></dialog>
+<dialog id="ask" aria-labelledby="askt"><p id="askt" style="font-weight:700"></p><div class="btns"><button class="btn go" onclick="this.closest('dialog').close()">إلغاء</button><button class="btn dng" id="askgo">نعم، امسح</button></div></dialog>
+<main id="main"><div class="wrap" id="view"></div></main>
+
+<script>
+/* ===== أدوات كتابة المحتوى =====
+   [[مصطلح]]  {r:أحمر}  {g:أخضر}  {b:أزرق}  {o:برتقالي} */
+const S=(ic,t,sub)=>`<div class="sec-h"><span class="ic">${ic}</span><h2>${t}${sub?`<small>${sub}</small>`:''}</h2></div>`;
+const C=(k,ic,t,x)=>`<div class="call ${k}"><span class="ci">${ic}</span><div><b class="ct">${t}</b>${x}</div></div>`;
+const KEYB=(t,x)=>C('key','💡',t,x),TIP=(t,x)=>C('tip','🧠',t,x),WARN=(t,x)=>C('warn','⚠️',t,x);
+const UL=a=>`<ul class="pts">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const EX=a=>`<div class="exs">${a.map(x=>`<span class="x">${x}</span>`).join('')}</div>`;
+const RULE=(t,x)=>`<div class="rule"><span class="fl">${t}</span>${x}</div>`;
+const TB=(h,rows)=>`<div class="tscroll"><table class="t"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const TREE=(root,b)=>`<div class="tree"><div class="root">${root}</div><div class="stem"></div><div class="brs">${b.map(x=>`<div class="br"><div class="bx"><b class="h">${x[0]}</b>${x[1]}</div></div>`).join('')}</div></div>`;
+const TILES=(n,a)=>`<div class="grid g${n}">${a.map((x,i)=>`<div class="tile c${i%6+1}"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div>`;
+</script>
+
+<script>
+/* ===== بنك الأسئلة: المفتاح = رقم البنك - رقم السؤال =====
+   q نص السؤال، o الخيارات، a رقم الإجابة (0=أ)، ex الشرح، ed سؤال معدّل، pin آخر خيار يبقى أخيراً */
+const Q={
+'1-1':{q:'تنقسم الكلمة العربية من حيث البناء والإعراب إلى:',o:['اسم معرب دائماً، وفعل مبني دائماً','الحروف والماضي والأمر مبنية دائماً، والمضارع والأسماء فيها معرب ومبني','جميع الأسماء مبنية وجميع الأفعال معربة','الحروف معربة والأفعال مبنية'],a:1,ex:'الحروف كلها مبنية، والماضي والأمر مبنيان دائماً. أما المضارع والأسماء فمنها المعرب ومنها المبني.'},
+'1-2':{q:'اللفظ الذي يتغير شكل آخره بتغير موقعه الإعرابي (مثل: فازَ الطلابُ، استقبلتُ الطلابَ، ذهبتُ إلى الطلابِ) يُسمى:',o:['المبني','المعرب','النكرة','العلم'],a:1,ex:'تغيّر آخر الكلمة (الطلابُ، الطلابَ، الطلابِ) بتغير موقعها، وهذا هو تعريف المعرب.'},
+'1-3':{q:'جميع الكلمات التالية أسماء مبنية ما عدا:',o:['هؤلاءِ','ذلكَ','الذي','الطالبُ'],a:3,ex:'(هؤلاءِ) و(ذلكَ) اسما إشارة، و(الذي) اسم موصول، وكلها مبنية. أما (الطالب) فيتغير آخره، فهو معرب.'},
+'1-4':{q:'«كل ما دل على شيء غير معين (مثل: طالب، مدينة، شارع)» هو تعريف:',o:['المعرفة','النكرة','العلم','المضاف'],a:1,ex:'النكرة تدل على شيء غير معين، والمعرفة تدل على شيء معين.'},
+'1-5':{q:'نوع المعرفة في كلمة (مكة) وفي جملة (يا طالبُ ذاكرْ) على الترتيب هو:',o:['معرف بـ(ال) - ضمير','علم - منادى','مضاف - اسم إشارة','اسم موصول - علم'],a:1,ex:'(مكة) اسم مدينة بعينها فهي علم، و(طالبُ) جاء بعد حرف النداء (يا) فهو منادى.'},
+'1-6':{q:'تُعدّ كلمة (كتابُ الطالبِ) معرفة لأنها:',o:['اسم علم','مضاف إلى معرفة','اسم إشارة','ضمير متصل'],a:1,ex:'(كتاب) في الأصل نكرة، لكنه أُضيف إلى (الطالب) وهو معرفة، فصار معرفة بالإضافة.'},
+'1-7':{q:'جميع الضمائر التالية منفصلة ما عدا:',o:['نحنُ','أنتم','هو','تاء الفاعل (ذهبتُ)'],a:3,ex:'تاء الفاعل تتصل بآخر الفعل فهي ضمير متصل، والبقية ضمائر منفصلة.'},
+'1-8':{q:'يتقدم الخبر على المبتدأ وجوباً إذا كان:',o:['المبتدأ معرفة والخبر اسم ظاهر','المبتدأ نكرة والخبر شبه جملة','المبتدأ ضميراً منفصلاً والخبر جملة فعلية','المبتدأ اسم إشارة'],a:1,ex:'مثل: (في بيتنا ضيفٌ). المبتدأ (ضيفٌ) نكرة، والخبر (في بيتنا) شبه جملة.'},
+'1-9':{q:'نوع الخبر في جملة: (الموظفُ يجلسُ خلفَ مكتبِهِ) هو:',o:['اسم ظاهر','جملة فعلية','جملة اسمية','شبه جملة'],a:1,ex:'الخبر يبدأ بالفعل (يجلسُ)، فهو جملة فعلية. انتبه: وجود الظرف (خلفَ) داخل الخبر لا يجعله شبه جملة.'},
+'1-10':{q:'نوع الخبر في جملة: (المكتبُ فرشُهُ جديدٌ) هو:',o:['اسم ظاهر','جملة فعلية','جملة اسمية','شبه جملة'],a:2,ex:'الخبر (فرشُهُ جديدٌ) مكوّن من مبتدأ ثانٍ وخبره، فهو جملة اسمية.'},
+'1-11':{q:'الضبط الصحيح للجملة بعد دخول (إنَّ) على (الطالبُ مجتهدٌ) هو:',o:['إنَّ الطالبُ مجتهدٌ','إنَّ الطالبَ مجتهدٌ','إنَّ الطالبَ مجتهدٍ','إنَّ الطالبِ مجتهدٌ'],a:1,ex:'(إنَّ) تنصب المبتدأ (الطالبَ) وترفع الخبر (مجتهدٌ).'},
+'1-12':{q:'الضبط الصحيح للجملة بعد دخول (أصبحَ) على (الكتابُ نادرٌ) هو:',o:['أصبحَ الكتابُ نادرٌ','أصبحَ الكتابَ نادراً','أصبحَ الكتابُ نادراً','أصبحَ الكتابِ نادرٍ'],a:2,ex:'(أصبحَ) من أخوات كان: ترفع المبتدأ (الكتابُ) وتنصب الخبر (نادراً).'},
+'1-13':{q:'واحدة من الأدوات التالية تُعدّ من الأفعال الناسخة (أخوات كان):',o:['ليتَ','لعلَّ','ما دامَ','كأنَّ'],a:2,ex:'(ما دامَ) من أخوات كان. أما (ليت، لعلّ، كأنّ) فمن أخوات إنّ.'},
+'1-14':{q:'الفعل الذي يكتفي بفاعله ولا يقبل مجيء مفعول به يُسمى:',o:['الفعل المتعدي لمفعول','الفعل اللازم','الفعل المتعدي لمفعولين','الفعل المبني للمجهول'],a:1,ex:'الفعل اللازم يكتفي بالفاعل، مثل: (قامَ المديرُ).'},
+'1-15':{q:'الجملة التي تشتمل على فعل يتعدى إلى مفعولين هي:',o:['كتبَ الموظفُ تقريراً','قامَ المديرُ','أهدى محمدٌ ابنهُ سيارةً','سافرَ المعلمُ'],a:2,ex:'(أهدى) نصب مفعولين: (ابنَه) و(سيارةً). أما (كتبَ) هنا فله مفعول واحد، و(قام) و(سافر) لازمان.'},
+'1-16':{q:'الفعل (يدعو) من حيث الصحة والاعتلال يُعدّ:',o:['فعل صحيح الآخر','فعل معتل الآخر','فعل ماضٍ مبني','فعل أمر مبني'],a:1,ex:'ينتهي بالواو، وهي من حروف العلة (ا، و، ي)، فهو معتل الآخر.'},
+'1-17':{q:'علامة جزم الفعل المضارع في قولنا: (لم يرمِ اللاعبُ الكرةَ) هي:',o:['السكون الظاهر','حذف حرف العلة','حذف النون','الفتحة المقدرة'],a:1,ex:'أصل الفعل (يرمي) معتل الآخر، فيُجزم بحذف حرف العلة: (لم يرمِ).'},
+'1-18':{q:'علامة جزم الفعل المضارع في قولنا: (لم يقمْ خالدٌ من مكانه) هي:',o:['حذف حرف العلة','السكون الظاهر (مع حذف حرف العلة لالتقاء الساكنين)','حذف النون','الضمة الظاهرة'],a:1,ex:'أصله (يقوم)، وآخره الميم حرف صحيح، فعلامة الجزم السكون. والواو قبل الآخر حُذفت لالتقاء الساكنين، وليس حذفها هو علامة الجزم.'},
+'1-19':{q:'جُزم الفعل المضارع (تفزْ) في قولنا: (لا تكذبْ تفزْ بمحبة الآخرين) لأنه:',o:['سُبق بحرف جزم','وقع بعد أداة شرط','وقع جواباً للطلب (النهي)','من الأفعال الخمسة'],a:2,ex:'(لا تكذبْ) نهي، وهو طلب، و(تفزْ) جواب هذا الطلب فجُزم. أما المجزوم بحرف الجزم (لا الناهية) فهو (تكذبْ).'},
+'1-20':{q:'إذا تقدم الفاعل على الفعل، تتحول الجملة من فعلية إلى:',o:['جملة اسمية','شبه جملة','جملة شرطية','مفعول به'],a:0,ex:'تصبح الجملة مبدوءة باسم، فهي اسمية: (حضرَ الطالبُ) ← (الطالبُ حضرَ).'},
+'1-21':{q:'عند تحويل جملة (كافأَ المسؤولُ الفائزينَ) إلى المبني للمجهول تصبح:',o:['كُوفِئَ الفائزينَ','كُوفِئَ الفائزونَ','كَافَأَ الفائزونَ','يُكَافَأُ الفائزينَ'],a:1,ex:'الماضي يُضم أوله ويُكسر ما قبل آخره: (كُوفِئَ). ويُحذف الفاعل، ويصير المفعول به نائب فاعل مرفوعاً بالواو: (الفائزونَ).'},
+'1-22':{q:'في جملة (نُفِخَ في الصورِ)، ما الذي ناب عن الفاعل؟',o:['المفعول به','الجار والمجرور','الضمير المستتر','الظرف'],a:1,ex:'لا يوجد مفعول به في الجملة، فناب عن الفاعل الجار والمجرور (في الصور).'},
+'1-23':{q:'«قرأتُ القصةَ قراءتينِ»، تُعرب كلمة (قراءتينِ):',o:['مفعولاً به','مفعولاً مطلقاً (مبيناً للعدد)','مفعولاً لأجله','مفعولاً فيه'],a:1,ex:'(قراءتين) مصدر من الفعل (قرأ) جاء ليبين عدد مرات القراءة. والمفعول به في الجملة هو (القصةَ).'},
+'1-24':{q:'«صفقتُ تشجيعاً للمتفوقِ»، تُعرب كلمة (تشجيعاً):',o:['مفعولاً لأجله','مفعولاً مطلقاً','مفعولاً فيه','نائب فاعل'],a:0,ex:'تجيب عن السؤال: لماذا صفقت؟ فهي تبين سبب الفعل. وليست مفعولاً مطلقاً لأنها ليست مصدر الفعل (صفّق).'},
+'1-25':{q:'الجملة التي تحتوي على مفعول فيه (ظرف زمان) هي:',o:['صليتُ خلفَ الإمامِ','طفتُ حولَ الكعبةِ','يشتدُّ الحرُّ صيفاً','جلستُ قربَ النافذةِ'],a:2,ex:'(صيفاً) تدل على الزمان. أما (خلفَ، حولَ، قربَ) فظروف مكان.'},
+'1-26':{q:'قاعدة العددين (1 ، 2) مع المعدود هي:',o:['العدد يسبق المعدود ويخالفه','المعدود يتقدم على العدد، والعدد يطابقه تذكيراً وتأنيثاً وإعراباً','المعدود جمع مجرور دائماً','العدد يخالف المعدود تذكيراً وتأنيثاً'],a:1,ex:'مثل: (نجحَ طالبٌ واحدٌ، نجحَت طالبتانِ اثنتانِ).'},
+'1-27':{q:'الكتابة الصحيحة للرقم في جملة: (اشتريتُ 7 مجلة) هي:',o:['سبعةَ مجلاتٍ','سبعَ مجلاتٍ','سبعةَ مجلةً','سبعَ مجلةً'],a:1,ex:'(مجلة) مؤنث فيأتي العدد مذكراً (سبعَ)، والمعدود مع الأعداد من 3 إلى 10 جمع مجرور (مجلاتٍ).'},
+'1-28':{q:'الكتابة الصحيحة للرقم في جملة: (إني رأيتُ 11 كوكب) هي:',o:['إحدى عشرةَ كوكباً','أحدَ عشرَ كوكباً','أحدَ عشرَ كوكبٍ','إحدى عشرَ كوكباً'],a:1,ex:'(كوكب) مذكر، والعدد 11 يوافق المعدود بجزأيه: (أحدَ عشرَ)، والمعدود مفرد منصوب (كوكباً).'},
+'1-29':{q:'الكتابة الصحيحة للرقم في جملة: (فانفجرتْ منه 12 عين) هي:',o:['اثنا عشرَ عيناً','اثنتا عشرةَ عيناً','اثنتي عشرةَ عيناً','اثني عشرَ عيناً'],a:1,ex:'(عين) مؤنث فالجزآن مؤنثان. والعدد فاعل للفعل (انفجرت)، فيُرفع جزؤه الأول بالألف: (اثنتا).'},
+'1-30':{q:'الكتابة الصحيحة للرقم في جملة: (أكرمتُ 13 فتاة) هي:',o:['ثلاثةَ عشرةَ فتاةً','ثلاثَ عشرةَ فتاةً','ثلاثَ عشرَ فتاةً','ثلاثةَ عشرَ فتاةً'],a:1,ex:'(فتاة) مؤنث: الجزء الأول يخالف فيأتي مذكراً (ثلاثَ)، والثاني يوافق فيأتي مؤنثاً (عشرةَ).'},
+'1-31':{q:'حكم ألفاظ العقود (20 إلى 90) مع المعدود من حيث التذكير والتأنيث وإعراب المعدود بعدها:',o:['تطابق المعدود، ومعدودها جمع مجرور','تلزم صورة واحدة لا تتغير، ومعدودها مفرد منصوب','تخالف المعدود، ومعدودها مفرد مجرور','مبنية على فتح الجزأين'],a:1,ex:'مثل: (عشرون رجلاً، عشرون امرأةً). لا تتغير مع المذكر والمؤنث، لكنها تتغير إعرابياً (عشرون / عشرين).'},
+'1-32':{q:'الكتابة الصحيحة للرقم في جملة: (في الصف 41 طالب) هي:',o:['إحدى وأربعون طالباً','واحدٌ وأربعون طالباً','واحداً وأربعين طالباً','واحدٌ وأربعين طالبٍ'],a:1,ex:'(طالب) مذكر فنقول (واحدٌ). والعدد هنا مبتدأ مؤخر مرفوع، فالجزء الثاني بالواو (أربعون)، والمعدود مفرد منصوب.'},
+'1-33':{q:'الكتابة الصحيحة للرقم في جملة: (في القاعة 35 طالب) هي:',o:['خمسٌ وثلاثون طالباً','خمسةٌ وثلاثون طالباً','خمسةً وثلاثين طالباً','خمسةٌ وثلاثين طالبٍ'],a:1,ex:'(طالب) مذكر فالجزء الأول يخالفه ويأتي مؤنثاً (خمسةٌ). والعدد مبتدأ مؤخر مرفوع: (خمسةٌ وثلاثون).'},
+'1-34':{q:'حكم الأعداد (مئة، ألف، مليون، مليار) مع المعدود هو:',o:['صيغتها واحدة لا تتغير، ومعدودها مفرد مجرور (مثل: مئةُ كتابٍ)','صيغتها واحدة، ومعدودها مفرد منصوب','تخالف المعدود، ومعدودها جمع مجرور','تطابق المعدود، ومعدودها مفرد مجرور'],a:0,ex:'مثل: (مئةُ رجلٍ، مئةُ امرأةٍ، ألفُ كتابٍ). الصيغة ثابتة والمعدود مفرد مجرور.'},
+'1-35':{q:'الكتابة الصحيحة لكلمة (بضع) في جملة: (حللتُ ... مسألةً) هي:',o:['بضعةَ عشرةَ','بضعَ عشرةَ','بضعَ عشرَ','بضعةَ عشرَ'],a:1,ex:'(بضع) تُعامل كالأعداد من 3 إلى 9. و(مسألة) مؤنث، فيخالفها الجزء الأول (بضعَ) ويوافقها الثاني (عشرةَ).'},
+'1-36':{q:'جميع الكلمات التالية تبدأ بهمزة (وصل) ما عدا:',o:['اسم / ابن / امرأة','اكتبْ / اسمعْ / اجلسْ','اقتصاد / اجتماع / استخراج','أكرمَ / أرسلَ / إسلام'],a:3,ex:'(أكرمَ، أرسلَ) ماضٍ رباعي، و(إسلام) مصدر رباعي، وهمزة الرباعي همزة قطع.'},
+'1-37':{q:'همزة الفعل المضارع المبدوء بهمزة (مثل: أكتبُ، أستغفرُ) هي دائماً:',o:['همزة وصل','همزة قطع (مهما كان عدد حروف الفعل)','همزة متطرفة','همزة على السطر'],a:1,ex:'همزات المضارع كلها همزات قطع مهما كان عدد حروف الفعل.'},
+'1-38':{q:'ترتيب الحركات من حيث القوة عند كتابة الهمزة المتوسطة (من الأقوى إلى الأضعف) هو:',o:['الضمة ← الكسرة ← الفتحة ← السكون','الكسرة ← الضمة ← الفتحة ← السكون','الفتحة ← الضمة ← الكسرة ← السكون','الكسرة ← الفتحة ← الضمة ← السكون'],a:1,ex:'الكسرة (ئـ) ثم الضمة (ؤ) ثم الفتحة (أ) ثم السكون (ء).'},
+'1-39':{q:'رُسمت الهمزة المتوسطة على واو في كلمة (مُؤْمِن) لأن:',o:['الهمزة مكسورة وما قبلها مضموم','الهمزة ساكنة وما قبلها مضموم (والضمة أقوى من السكون)','الهمزة مضمومة وما قبلها مكسور','الهمزة مفتوحة وما قبلها ساكن'],a:1,ex:'نقارن السكون (على الهمزة) بالضمة (على الميم). الضمة أقوى، ويناسبها الواو.'},
+'1-40':{q:'رُسمت الهمزة المتوسطة على السطر في كلمة (قِرَاءَة / مُرُوءَة) لأنها:',o:['مفتوحة وما قبلها ألف ساكنة أو واو ساكنة','مفتوحة وما قبلها ياء ساكنة','مضمومة وما قبلها مفتوح','ساكنة وما قبلها مكسور'],a:0,ex:'هذه قاعدة خاصة: الهمزة المفتوحة بعد ألف ساكنة أو واو ساكنة تُكتب على السطر.'},
+'1-41':{q:'رُسمت الهمزة المتوسطة على نبرة في كلمة (بِيئَة / مَشِيئَة) لأنها:',o:['مكسورة وما قبلها ساكن','مفتوحة وما قبلها ياء ساكنة','مضمومة وما قبلها ياء','ساكنة وما قبلها مكسور'],a:1,ex:'الهمزة المفتوحة بعد ياء ساكنة تُكتب على نبرة.'},
+'1-42':{q:'تُكتب الهمزة المتطرفة (في آخر الكلمة) بناءً على:',o:['حركة الهمزة نفسها فقط','حركة الحرف الذي قبلها فقط','حركة الحرف الذي بعدها','نوع الكلمة (اسم أو فعل)'],a:1,ex:'في المتطرفة ننظر إلى حركة ما قبلها فقط، بخلاف المتوسطة التي نقارن فيها حركتين.'},
+'1-43':{q:'رُسمت الهمزة المتطرفة على واو في كلمة (لُؤْلُؤ) وعلى نبرة في كلمة (شَاطِئ) لأن ما قبلها على الترتيب:',o:['مفتوح - ساكن','مضموم - مكسور','مكسور - مضموم','ساكن - مفتوح'],a:1,ex:'اللام في (لؤلُؤ) مضمومة فكُتبت على واو، والطاء في (شاطِئ) مكسورة فكُتبت على نبرة.'},
+'1-44':{q:'عند تنوين كلمة (شَيْء) وكلمة (جُزْء) بتنوين النصب (الفتح)، فإن الكتابة الصحيحة لهما هي:',o:['شيئاً - جزءاً','شيءً - جزءً','شيئاً - جزئاً','شيءاً - جزءاً'],a:0,ex:'الياء تتصل بما بعدها فتُكتب الهمزة على نبرة (شيئاً). والزاي لا تتصل بما بعدها فتبقى الهمزة على السطر (جزءاً).'},
+'1-45':{q:'عند تنوين كلمة (جَزَاء) وكلمة (دَوَاء) بتنوين الفتح، فإن الكتابة الصحيحة لهما (لأن الهمزة لا تقع بين ألفين) هي:',o:['جزاءاً - دواءاً','جزاءً - دواءً','جزائن - دوائن','جزاأن - دواأن'],a:1,ex:'قبل الهمزة ألف، فلا نضيف ألفاً بعدها، ونضع التنوين على الهمزة مباشرة.'},
+
+'2-1':{pin:1,q:'قال تعالى: ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾، الكلمة المبنية في الآية الكريمة من بين الكلمات التالية هي:',o:['اللَّهُ','أَحَدٌ','هُوَ (لأنه ضمير)','جميع ما سبق معرب'],a:2,ex:'(هُوَ) ضمير، والضمائر كلها مبنية.'},
+'2-2':{q:'قال تعالى: ﴿هَٰذَا بَلَاغٌ لِّلنَّاسِ﴾، نوع المعرفة في كلمة (هَٰذَا) هو:',o:['اسم موصول','اسم إشارة','علم','معرف بـ(ال)'],a:1,ex:'(هذا) اسم إشارة للقريب.'},
+'2-3':{q:'قال تعالى: ﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ﴾، نوع المعرفة في كلمة (إِبْرَاهِيمُ) هو:',o:['مضاف','اسم إشارة','علم','منادى'],a:2,ex:'(إبراهيم) اسم شخص معيّن، فهو علم.'},
+'2-4':{q:'قال ﷺ: «مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ»، كلمة (خَيْرًا) في الحديث الشريف تُعدّ:',o:['معرفة (علم)','معرفة (مضاف)','نكرة (دلت على شيء غير معين)','معرفة بـ(ال)'],a:2,ex:'(خيراً) لا تدل على شيء معين، وليست من أنواع المعارف السبعة، فهي نكرة.'},
+'2-5':{q:'قال تعالى: ﴿تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ﴾، نوع المعرفة في كلمة (يَدَا) هو:',o:['معرف بـ(ال)','مضاف إلى معرفة','اسم إشارة','ضمير منفصل'],a:1,ex:'(يدا) مضاف و(أبي لهب) مضاف إليه وهو معرفة. ولذلك حُذفت نون المثنى (يدان).'},
+'2-6':{q:'قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا﴾، كلمة (الَّذِينَ) معرفة لأنها:',o:['ضمير متصل','اسم موصول','اسم إشارة','علم'],a:1,ex:'(الذين) من الأسماء الموصولة، وهي من المعارف.'},
+'2-7':{q:'قال تعالى: ﴿يَا يَحْيَىٰ خُذِ الْكِتَابَ بِقُوَّةٍ﴾، الفعل (خُذْ) من حيث الإعراب والبناء هو:',o:['فعل أمر مبني دائماً','فعل أمر معرب','فعل مضارع مجزوم','فعل ماضٍ مبني'],a:0,ex:'(خذ) فعل أمر، وفعل الأمر مبني دائماً.'},
+'2-8':{q:'قال تعالى: ﴿اللَّهُ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ﴾، نوع الخبر في الجملة الاسمية هو:',o:['اسم ظاهر','جملة فعلية (يبسطُ الرزقَ)','جملة اسمية','شبه جملة'],a:1,ex:'المبتدأ لفظ الجلالة (اللَّهُ)، والخبر جملة تبدأ بالفعل (يبسطُ).'},
+'2-9':{q:'قال ﷺ: «الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا»، نوع الخبر (كالبنيان) هو:',o:['جملة اسمية','جملة فعلية','شبه جملة (جار ومجرور)','اسم ظاهر'],a:2,ex:'الكاف حرف جر، و(البنيان) اسم مجرور، فالخبر شبه جملة.'},
+'2-10':{q:'قال تعالى: ﴿فَوْقَ كُلِّ ذِي عِلْمٍ عَلِيمٌ﴾، تقدم الخبر على المبتدأ (عليمٌ) في الآية لأن:',o:['المبتدأ معرفة والخبر اسم ظاهر','المبتدأ نكرة (عليمٌ) والخبر شبه جملة (فوقَ...)','المبتدأ ضمير منفصل','المبتدأ اسم إشارة'],a:1,ex:'(فوقَ) ظرف، أي شبه جملة، و(عليمٌ) نكرة، فتقدم الخبر.'},
+'2-11':{q:'قال تعالى: ﴿إِنَّ اللَّهَ عَلِيمٌ بِذَاتِ الصُّدُورِ﴾، تُعرب كلمة (اللَّهَ) وكلمة (عَلِيمٌ) على الترتيب:',o:['اسم إنَّ مرفوع، وخبر إنَّ منصوب','اسم إنَّ منصوب، وخبر إنَّ مرفوع','مبتدأ مرفوع، وخبر مرفوع','فاعل مرفوع، ومفعول به منصوب'],a:1,ex:'(إنّ) تنصب المبتدأ ويسمى اسمها، وترفع الخبر ويسمى خبرها.'},
+'2-12':{q:'قال تعالى: ﴿وَكُنْتُمْ أَزْوَاجًا ثَلَاثَةً﴾، تُعرب كلمة (أَزْوَاجًا) في الآية الكريمة:',o:['اسم كان مرفوع','خبر كان منصوب','مفعول به منصوب','مفعول مطلق منصوب'],a:1,ex:'اسم كان هو الضمير المتصل في (كنتم)، و(أزواجاً) خبرها المنصوب.'},
+'2-13':{q:'قال تعالى: ﴿لَيْسَ الْبِرَّ أَن تُوَلُّوا وُجُوهَكُمْ قِبَلَ الْمَشْرِقِ وَالْمَغْرِبِ﴾، الفعل (لَيْسَ) يُعدّ من:',o:['الحروف الناسخة (أخوات إنَّ)','الأفعال الناسخة (أخوات كان)','الأفعال المتعدية لمفعولين','حروف الجزم'],a:1,ex:'(ليس) من أخوات كان. وجاءت (البرَّ) منصوبة لأنها خبر ليس مقدّم، واسمها المصدر المؤول (أن تولوا).'},
+'2-14':{q:'قال تعالى: ﴿وَأَشْرَقَتِ الْأَرْضُ بِنُورِ رَبِّهَا﴾، الفعل (أشرقتْ) في الآية الكريمة هو فعل:',o:['لازم (اكتفى بفاعله الأرضُ)','متعدٍ لمفعول واحد','متعدٍ لمفعولين','مبني للمجهول'],a:0,ex:'اكتفى الفعل بفاعله (الأرضُ) ولم ينصب مفعولاً به.'},
+'2-15':{q:'قال تعالى: ﴿وَرَزَقْنَاكُم مِّنَ الطَّيِّبَاتِ﴾، الفعل (رزقَ) في اللغة العربية (كما ورد في المذكرة) هو فعل:',o:['لازم لا ينصب مفعولاً','متعدٍ لمفعول به واحد','متعدٍ لمفعولين (مثل: رزقَ اللهُ محمداً ولداً)','فعل ناسخ'],a:2,ex:'ورد (رزقَ) في المنهج ضمن الأفعال المتعدية إلى مفعولين: (رَزقَ اللهُ محمداً ولداً).'},
+'2-16':{q:'قال تعالى: ﴿وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ﴾، الفعل (تقفُ) أصله (تقفو)، فهو فعل:',o:['صحيح الآخر','معتل الآخر بالواو (وحُذفت الواو للجزم)','معتل الآخر بالألف','من الأفعال الخمسة'],a:1,ex:'(لا) ناهية جازمة، فحُذفت الواو من (تقفو) وبقيت الضمة دليلاً عليها.'},
+'2-17':{q:'قال تعالى: ﴿فَإِن لَّمْ تَفْعَلُوا وَلَن تَفْعَلُوا﴾، الفعل الأول (تفعلوا) مجزوم بـ(لم) والثاني منصوب بـ(لن)، وعلامة جزمهما ونصبهما هي:',o:['السكون','حذف حرف العلة','حذف النون (لأنهما من الأفعال الخمسة)','الفتحة الظاهرة'],a:2,ex:'أصلهما (تفعلون). والأفعال الخمسة تُنصب وتُجزم بحذف النون.'},
+'2-18':{q:'قال ﷺ: «مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ»، تُعرب كلمة (إِيمَانًا):',o:['مفعولاً به','مفعولاً لأجله (بيّنت سبب الصيام)','مفعولاً مطلقاً','مفعولاً فيه'],a:1,ex:'لماذا صام؟ إيماناً. فهي تبين سبب وقوع الفعل.'},
+'2-19':{q:'قال تعالى: ﴿وَتُحِبُّونَ الْمَالَ حُبًّا جَمًّا﴾، تُعرب كلمة (حُبًّا) في الآية الكريمة:',o:['مفعولاً به','مفعولاً مطلقاً (مبيناً للنوع)','مفعولاً لأجله','ظرف زمان'],a:1,ex:'(حبّاً) من لفظ الفعل (تحبون)، ووُصفت بـ(جمّاً) فبيّنت نوعه. والمفعول به هو (المالَ).'},
+'2-20':{q:'قال تعالى: ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾، نوع الفاعل في الفعل (أنزلنا) هو:',o:['اسم ظاهر','ضمير مستتر','ضمير متصل (نا المتكلمين)','اسم موصول'],a:2,ex:'(نا) ضمير متصل في محل رفع فاعل، والهاء في (أنزلناه) مفعول به.'},
+'2-21':{q:'قال تعالى: ﴿وَخُلِقَ الْإِنسَانُ ضَعِيفًا﴾، يُعرب الاسم المرفوع (الْإِنسَانُ) بعد الفعل المبني للمجهول (خُلِقَ):',o:['فاعلاً مرفوعاً','نائب فاعل مرفوعاً','مفعولاً به منصوباً','خبر كان منصوباً'],a:1,ex:'(خُلِقَ) مضموم الأول مكسور ما قبل الآخر، فهو مبني للمجهول، والمرفوع بعده نائب فاعل.'},
+'2-22':{q:'قال تعالى: ﴿وَلَا تَجَسَّسُوا﴾، علامة جزم الفعل المضارع (تجسسوا) بعد (لا الناهية) هي:',o:['السكون','حذف حرف العلة','حذف النون','الضمة'],a:2,ex:'اتصلت به واو الجماعة فهو من الأفعال الخمسة، ويُجزم بحذف النون.'},
+'2-23':{q:'قال تعالى: ﴿يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ﴾، إذا تقدم الفاعل على الفعل (النملُ دخلوا) فإن الجملة تتحول من فعلية إلى:',o:['اسمية','شبه جملة','شرطية','نداء'],a:0,ex:'(النملُ دخلوا) جملة مبدوءة باسم، فهي اسمية.'},
+'2-24':{q:'قال ﷺ: «لَا تَغْضَبْ وَلَكَ الْجَنَّةُ»، سُكِّن آخر الفعل (تغضبْ) لأنه فعل مضارع:',o:['مرفوع بالضمة','مجزوم بـ(لا الناهية) وعلامة جزمه السكون الظاهر','منصوب بالفتحة','مبني على السكون'],a:1,ex:'(تغضب) صحيح الآخر وسبقته (لا) الناهية، فجُزم بالسكون.'},
+'2-25':{q:'قال تعالى: ﴿وَمَا تَدْرِي نَفْسٌ مَّاذَا تَكْسِبُ غَدًا﴾، تُعرب كلمة (غَدًا) في الآية الكريمة:',o:['مفعولاً به','مفعولاً فيه (ظرف زمان)','مفعولاً مطلقاً','مفعولاً لأجله'],a:1,ex:'(غداً) تدل على زمن وقوع الفعل، فهي ظرف زمان.'},
+'2-26':{q:'قال تعالى: ﴿وَقَالَ اللَّهُ لَا تَتَّخِذُوا إِلَٰهَيْنِ اثْنَيْنِ إِنَّمَا هُوَ إِلَٰهٌ وَاحِدٌ﴾، نلاحظ في الآية أن العددين (1 ، 2):',o:['تقدما على المعدود وخالفاه','جاءا بعد المعدود وطابقاه تذكيراً وإعراباً','جاء معدودهما جمعاً مجروراً','بُنيا على فتح الجزأين'],a:1,ex:'(إلهين اثنين) منصوبان بالياء، و(إلهٌ واحدٌ) مرفوعان، والعدد جاء بعد المعدود في الموضعين.'},
+'2-27':{q:'قال تعالى: ﴿سَخَّرَهَا عَلَيْهِمْ سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ حُسُومًا﴾، خالف العدد (سبع) المعدود (ليالٍ) فجاء مذكراً لأن مفرد ليالٍ هو (ليلة) وهي:',o:['مذكر','مؤنث، والأعداد (من 3 إلى 10) تخالف المعدود تذكيراً وتأنيثاً','جمع مذكر سالم','اسم إشارة'],a:1,ex:'العبرة بمفرد المعدود: (ليلة) مؤنث ← (سبعَ)، و(يوم) مذكر ← (ثمانيةَ).'},
+'2-28':{q:'قال تعالى: ﴿إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا﴾، حكم العدد (11) من حيث البناء والإعراب وحكم معدوده (كوكباً):',o:['معرب، ومعدوده جمع مجرور','مبني على فتح الجزأين، ومعدوده مفرد منصوب','الجزء الأول معرب والثاني مبني، ومعدوده مفرد مجرور','مبني على السكون، ومعدوده جمع منصوب'],a:1,ex:'العدد 11 مبني على فتح الجزأين (أحدَ عشرَ)، والمعدود (كوكباً) مفرد منصوب.'},
+'2-29':{q:'قال تعالى: ﴿فَانفَجَرَتْ مِنْهُ اثْنَتَا عَشْرَةَ عَيْنًا﴾، أُعرب الجزء الأول من العدد (اثنتا) بالألف لأنه:',o:['مبني على الفتح','ملحق بالمثنى (وموقعه هنا فاعل مرفوع بالألف)','جمع مذكر سالم','من الأسماء الخمسة'],a:1,ex:'(اثنا) و(اثنتا) ملحقان بالمثنى، والمثنى يُرفع بالألف، والعدد هنا فاعل.'},
+'2-30':{q:'قال تعالى: ﴿عَلَيْهَا تِسْعَةَ عَشَرَ﴾، لو ذكرنا المعدود المذكر وهو (مَلَكاً) بعد العدد (19)، فإن قاعدة (من 13 إلى 19) تقضي بأن:',o:['الجزء الأول (تسعةَ) يخالف المعدود، والثاني (عشرَ) يوافقه','الجزأين يوافقان المعدود','الجزأين يخالفان المعدود','العدد يعرب إعراب جمع المذكر السالم'],a:0,ex:'(مَلَك) مذكر: (تسعةَ) مؤنث فخالفه، و(عشرَ) مذكر فوافقه.'},
+'2-31':{q:'قال تعالى: ﴿وَوَاعَدْنَا مُوسَىٰ ثَلَاثِينَ لَيْلَةً وَأَتْمَمْنَاهَا بِعَشْرٍ﴾، جاء لفظ (ثلاثين) بالياء لأنه من ألفاظ العقود ووقع في الآية:',o:['فاعلاً مرفوعاً','مفعولاً به ثانياً منصوباً بالياء','اسم مجرور','مبتدأ مرفوع'],a:1,ex:'المفعول الأول (موسى) والثاني (ثلاثين). وألفاظ العقود ملحقة بجمع المذكر السالم فتُنصب بالياء.'},
+'2-32':{q:'قال تعالى: ﴿إِنَّ هَٰذَا أَخِي لَهُ تِسْعٌ وَتِسْعُونَ نَعْجَةً﴾، جاء الجزء الأول (تسعٌ) مذكراً بلا تاء لأن المعدود (نعجةً):',o:['مذكر','مؤنث، والأعداد المعطوفة (من 23 إلى 99) يخالف جزؤها الأول المعدود','جمع تكسير','اسم علم'],a:1,ex:'(نعجة) مؤنث، فجاء الجزء الأول مذكراً (تسعٌ).'},
+'2-33':{q:'قال تعالى: ﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾، نلاحظ أن معدود (ألف) جاء (سنةٍ) وهو:',o:['مفرد منصوب','مفرد مجرور','جمع مجرور','جمع منصوب'],a:1,ex:'معدود (مئة، ألف، مليون) مفرد مجرور: (سنةٍ). لاحظ أن معدود (خمسين) منصوب: (عاماً).'},
+'2-34':{q:'قال تعالى: ﴿فَلَبِثَ فِي السِّجْنِ بِضْعَ سِنِينَ﴾، تُعامل كلمة (بِضْع) في التذكير والتأنيث معاملة الأعداد:',o:['(1 ، 2)','(من 3 إلى 9) فتخالف المعدود','ألفاظ العقود (من 20 إلى 90)','(مئة وألف)'],a:1,ex:'(سنين) مفردها (سنة) وهي مؤنث، فجاءت (بضعَ) بلا تاء.'},
+'2-35':{q:'قال ﷺ: «الْإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً»، جاءت كلمة (بضعٌ) مذكرة بلا تاء لأن المعدود (شعبةً):',o:['مذكر','مؤنث، وكلمة (بضع) تخالف المعدود','جمع مجرور','مثنى'],a:1,ex:'(شعبة) مؤنث فخالفتها (بضعٌ). ومع المذكر نقول: (بضعةٌ وثلاثون رجلاً).'},
+'2-36':{q:'قال تعالى: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾، الكلمتان المبدوءتان بهمزة وصل في الآية الكريمة هما:',o:['اقرأْ (أمر الثلاثي) - اسم (من الأسماء العشرة)','ربِّكَ - خلقَ','اقرأْ - ربِّكَ','اسم - الذي (فقط)'],a:0,ex:'أمر الثلاثي همزته وصل، و(اسم) من الأسماء العشرة التي همزتها وصل.'},
+'2-37':{q:'قال تعالى: ﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾، همزة الفعل الماضي (أَعْطَى) هي همزة قطع لأنه:',o:['فعل ثلاثي','فعل رباعي','فعل خماسي','فعل سداسي'],a:1,ex:'(أعطى) أربعة أحرف، وهمزة الماضي الرباعي همزة قطع.'},
+'2-38':{q:'قال تعالى: ﴿فَاسْتَغْفِرُوهُ ثُمَّ تُوبُوا إِلَيْهِ﴾، همزة الفعل (استغفروا) هي همزة وصل لأنه:',o:['فعل ثلاثي','فعل رباعي','فعل سداسي','فعل مضارع'],a:2,ex:'ماضيه (استغفرَ) ستة أحرف، والسداسي همزته وصل في الماضي والمصدر والأمر.'},
+'2-39':{q:'قال تعالى: ﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ﴾، رُسمت الهمزة المتوسطة على واو في كلمة (الْمُؤْمِنُونَ) لأن:',o:['الهمزة مضمومة وما قبلها ساكن','الهمزة ساكنة وما قبلها مضموم (والضمة أقوى من السكون)','الهمزة مكسورة وما قبلها مضموم','الهمزة مفتوحة وما قبلها مكسور'],a:1,ex:'الهمزة ساكنة والميم قبلها مضمومة، والضمة أقوى فتُكتب على واو.'},
+'2-40':{q:'قال تعالى: ﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾، رُسمت الهمزة المتوسطة على ألف في كلمة (سَأَلَكَ) لأنها:',o:['مفتوحة وما قبلها مفتوح','مضمومة وما قبلها مفتوح','ساكنة وما قبلها مفتوح','مفتوحة وما قبلها ساكن'],a:0,ex:'الهمزة مفتوحة والسين قبلها مفتوحة، والفتحة يناسبها الألف.'},
+'2-41':{ed:1,q:'قال تعالى: ﴿وَمَا تَشَاءُونَ إِلَّا أَن يَشَاءَ اللَّهُ﴾، رُسمت الهمزة المتطرفة على السطر في كلمة (يَشَاءَ) لأن الحرف الذي قبلها:',o:['ساكن (الألف ساكنة)','مفتوح','مضموم','مكسور'],a:0,ex:'الهمزة في (يشاء) آخر حرف في الكلمة فهي متطرفة، وما قبلها ألف ساكنة، والمتطرفة بعد ساكن تُكتب على السطر، مثل: سماء، غذاء.'},
+'2-42':{q:'قال ﷺ: «لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ»، لو كتبنا كلمة (مَلْجَأ) الواردة في القرآن الكريم ﴿لَوْ يَجِدُونَ مَلْجَأً﴾، رُسمت الهمزة المتطرفة على ألف لأن ما قبلها:',o:['مكسور','مفتوح','مضموم','ساكن'],a:1,ex:'الجيم في (ملجَأ) مفتوحة، فكُتبت الهمزة على ألف.'},
+'2-43':{q:'قال تعالى: ﴿يَخْرُجُ مِنْهُمَا اللُّؤْلُؤُ وَالْمَرْجَانُ﴾، رُسمت الهمزة المتطرفة (الأخيرة) في كلمة (اللُّؤْلُؤُ) على واو لأن الحرف الذي قبلها:',o:['مفتوح','مضموم','مكسور','ساكن'],a:1,ex:'اللام التي قبل الهمزة الأخيرة مضمومة، فكُتبت على واو.'},
+'2-44':{q:'قال تعالى: ﴿وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ﴾، رُسمت الهمزة المتطرفة على السطر في كلمة (شَيْءٍ) لأن الحرف الذي قبلها:',o:['مفتوح','مكسور','ساكن (الياء ساكنة)','مضموم'],a:2,ex:'الياء قبل الهمزة ساكنة، والمتطرفة بعد ساكن تُكتب على السطر.'},
+'2-45':{q:'قال تعالى: ﴿وَلَا يَظْلِمُ رَبُّكَ أَحَدًا﴾، وفي قوله تعالى: ﴿جَزَاءً مِّن رَّبِّكَ عَطَاءً حِسَابًا﴾، حُذفت ألف تنوين النصب بعد الهمزة في (جَزَاءً) و(عَطَاءً) لأن:',o:['الكلمة مجرورة','الهمزة المتطرفة المفتوحة لا تقع بين ألفين','الكلمة مثنى','الهمزة مضمومة'],a:1,ex:'قبل الهمزة ألف، فلا تُضاف بعدها ألف ثانية.'},
+
+/* أسئلة إضافية للدروس التي لا أسئلة لها في البنك */
+'x-asliya-1':{q:'العلامة الأصلية للنصب هي:',o:['الفتحة','الكسرة','الياء','الألف'],a:0,ex:'العلامات الأصلية: الضمة للرفع، والفتحة للنصب، والكسرة للجر، والسكون للجزم.'},
+'x-asliya-2':{q:'نوع الإعراب الذي يختص بالأسماء ولا يدخل على الأفعال هو:',o:['الجر','الرفع','النصب','الجزم'],a:0,ex:'الجر خاص بالأسماء، والجزم خاص بالأفعال، أما الرفع والنصب فمشتركان.'},
+'x-asliya-3':{q:'نوع الإعراب الذي يختص بالأفعال ولا يدخل على الأسماء هو:',o:['الجزم','الجر','الرفع','النصب'],a:0,ex:'لا يُجزم إلا الفعل المضارع، ولا يوجد اسم مجزوم.'},
+'x-asliya-4':{q:'الكلمة التي أُعربت بعلامة أصلية مما بين القوسين هي:',o:['سلمتُ على (الطالبِ)','رأيتُ (الطالبَينِ)','جاء (المعلمونَ)','رأيتُ (أباكَ)'],a:0,ex:'(الطالبِ) مجرور بالكسرة وهي علامة أصلية. أما البقية فعلاماتها فرعية: الياء، والواو، والألف.'},
+'x-asliya-5':{q:'قال تعالى: ﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾، علامة جزم الفعلين هي:',o:['السكون','حذف حرف العلة','حذف النون','الفتحة'],a:0,ex:'الفعلان صحيحا الآخر، فجُزما بالعلامة الأصلية وهي السكون.'},
+'x-muthanna-1':{q:'«حضرَ الغائبانِ»، علامة رفع كلمة (الغائبان) هي:',o:['الألف','الضمة','الواو','ثبوت النون'],a:0,ex:'فاعل مرفوع بالألف لأنه مثنى. والنون ليست علامة إعراب هنا.'},
+'x-muthanna-2':{q:'«إنَّ الغائبَينِ مريضانِ»، تُعرب كلمة (الغائبَينِ):',o:['اسم إنَّ منصوباً بالياء','اسم إنَّ منصوباً بالفتحة','خبر إنَّ مرفوعاً بالألف','مبتدأ مرفوعاً بالألف'],a:0,ex:'(إنّ) تنصب المبتدأ، والمثنى يُنصب بالياء.'},
+'x-muthanna-3':{q:'الصواب عند إضافة (طالبان) إلى (الكلية) في حالة الرفع:',o:['جاء طالبا الكليةِ','جاء طالبانِ الكليةِ','جاء طالبَي الكليةِ','جاء طالبَينِ الكليةِ'],a:0,ex:'تُحذف نون المثنى عند الإضافة، وتبقى الألف لأنها علامة الرفع.'},
+'x-muthanna-4':{q:'الكلمة الملحقة بالمثنى مما يلي هي:',o:['اثنتان','كتابان','معلمتان','شجرتان'],a:0,ex:'(اثنتان) ليس لها مفرد من لفظها، فأُلحقت بالمثنى في إعرابه. والبقية مثنى حقيقي.'},
+'x-muthanna-5':{q:'قال تعالى: ﴿قَالَ رَجُلَانِ مِنَ الَّذِينَ يَخَافُونَ﴾، تُعرب كلمة (رَجُلَانِ):',o:['فاعلاً مرفوعاً بالألف','فاعلاً مرفوعاً بالضمة','مفعولاً به منصوباً بالألف','نائب فاعل مرفوعاً بالواو'],a:0,ex:'قام الرجلان بالقول فهما الفاعل، والمثنى يُرفع بالألف.'},
+'x-mudhakkar-1':{q:'قال تعالى: ﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ﴾، تُعرب كلمة (الْمُؤْمِنُونَ):',o:['فاعلاً مرفوعاً بالواو','فاعلاً مرفوعاً بالضمة','مبتدأً مرفوعاً بثبوت النون','نائب فاعل مرفوعاً بالألف'],a:0,ex:'فاعل للفعل (أفلح)، وجمع المذكر السالم يُرفع بالواو.'},
+'x-mudhakkar-2':{q:'قال تعالى: ﴿وَكَذَٰلِكَ نُنجِي الْمُؤْمِنِينَ﴾، علامة نصب كلمة (الْمُؤْمِنِينَ) هي:',o:['الياء','الفتحة','الكسرة','حذف النون'],a:0,ex:'مفعول به منصوب بالياء لأنه جمع مذكر سالم. والفتحة على النون ليست علامة إعراب.'},
+'x-mudhakkar-3':{q:'الصواب عند إضافة (مدربين) إلى (الكلية) في حالة النصب:',o:['أكرمتُ مدربِي الكليةِ','أكرمتُ مدربِينَ الكليةِ','أكرمتُ مدربو الكليةِ','أكرمتُ مدربونَ الكليةِ'],a:0,ex:'تُحذف النون عند الإضافة، وتبقى الياء لأنها علامة النصب.'},
+'x-mudhakkar-4':{q:'الكلمة الملحقة بجمع المذكر السالم مما يلي هي:',o:['ثلاثون','المهندسون','الموظفون','المسلمون'],a:0,ex:'ألفاظ العقود ملحقة بجمع المذكر السالم، لأنه ليس لها مفرد من لفظها يُجمع هذا الجمع.'},
+'x-mudhakkar-5':{q:'كلمة (المعلمِينَ) بكسر الميم وفتح النون في «شكرتُ المعلمِينَ» هي:',o:['جمع مذكر سالم','مثنى','ملحق بالمثنى','جمع تكسير'],a:0,ex:'ما قبل الياء مكسور فهي جمع. ولو كانت (المعلمَينِ) بفتح الميم لكانت مثنى.'},
+'x-muannath-1':{q:'«كرّمتُ المجتهداتِ»، تُعرب كلمة (المجتهداتِ):',o:['مفعولاً به منصوباً بالكسرة','مفعولاً به منصوباً بالفتحة','اسماً مجروراً بالكسرة','مفعولاً به منصوباً بالياء'],a:0,ex:'وقع عليها فعل التكريم فهي مفعول به، وجمع المؤنث السالم يُنصب بالكسرة نيابة عن الفتحة.'},
+'x-muannath-2':{q:'قال تعالى: ﴿خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ﴾، كُسرت التاء في (السَّمَاوَاتِ) لأنها:',o:['جمع مؤنث سالم منصوب بالكسرة','اسم مجرور بحرف جر','مضاف إليه مجرور','جمع تكسير منصوب بالكسرة'],a:0,ex:'هي مفعول به منصوب، والدليل أن المعطوف عليها (الأرضَ) جاء مفتوحاً.'},
+'x-muannath-3':{q:'الضبط الصحيح للجملة هو:',o:['رأيتُ الطلابَ والطالباتِ','رأيتُ الطلابَ والطالباتَ','رأيتُ الطلابِ والطالباتِ','رأيتُ الطلابُ والطالباتُ'],a:0,ex:'(الطلاب) جمع تكسير يُنصب بالفتحة، و(الطالبات) جمع مؤنث سالم يُنصب بالكسرة.'},
+'x-muannath-4':{q:'علامة رفع جمع المؤنث السالم هي:',o:['الضمة','الواو','الألف','ثبوت النون'],a:0,ex:'يُرفع بالضمة وهي علامة أصلية: فازت المجتهداتُ.'},
+'x-muannath-5':{q:'الكلمة التي <b>ليست</b> جمع مؤنث سالماً هي:',o:['أبيات','طالبات','كليات','جامعات'],a:0,ex:'التاء في (أبيات) أصلية موجودة في المفرد (بيت)، فهي جمع تكسير وتُنصب بالفتحة: حفظتُ أبياتاً.'},
+'x-asma5-1':{q:'الكلمة التي <b>ليست</b> من الأسماء الخمسة هي:',o:['ابن','أب','حم','ذو'],a:0,ex:'الأسماء الخمسة هي: أب، أخ، حم، فو، ذو.'},
+'x-asma5-2':{q:'قال تعالى: ﴿مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ﴾، تُعرب كلمة (أَبَا):',o:['خبر كان منصوباً بالألف','خبر كان منصوباً بالفتحة','اسم كان مرفوعاً بالألف','مفعولاً به منصوباً بالياء'],a:0,ex:'خبر كان منصوب، والأسماء الخمسة تُنصب بالألف.'},
+'x-asma5-3':{q:'الصواب في الجملة (سلمتُ على ...) هو:',o:['أخيكَ','أخوكَ','أخاكَ','أخوانكَ'],a:0,ex:'الاسم مجرور بـ(على)، والأسماء الخمسة تُجر بالياء.'},
+'x-asma5-4':{q:'قال تعالى: ﴿إِن يَسْرِقْ فَقَدْ سَرَقَ أَخٌ لَّهُ مِن قَبْلُ﴾، رُفعت كلمة (أَخٌ) بالضمة لا بالواو لأنها:',o:['غير مضافة','مثنى','جمع','مضافة إلى ياء المتكلم'],a:0,ex:'من شروط الإعراب بالحروف أن يكون الاسم مضافاً، و(أخٌ) هنا منوّنة غير مضافة.'},
+'x-asma5-5':{q:'«أخواكَ قادمانِ»، رُفعت كلمة (أخواك) بالألف لأنها:',o:['مثنى','من الأسماء الخمسة','جمع مذكر سالم','جمع تكسير'],a:0,ex:'لأنها مثنى فقدت شرط الإفراد، فتُعرب إعراب المثنى.'},
+'x-khulasa-1':{q:'العلامة التي تدل على رفع الأسماء الخمسة وجمع المذكر السالم معاً هي:',o:['الواو','الألف','الياء','الضمة'],a:0,ex:'جاء أبوكَ، وجاء المعلمونَ.'},
+'x-khulasa-2':{q:'الباب الذي يُنصب بالكسرة هو:',o:['جمع المؤنث السالم','جمع المذكر السالم','المثنى','الأسماء الخمسة'],a:0,ex:'جمع المؤنث السالم وحده يُنصب بالكسرة نيابة عن الفتحة.'},
+'x-khulasa-3':{q:'ثبوت النون علامة على:',o:['رفع الأفعال الخمسة','نصب الأفعال الخمسة','جزم الأفعال الخمسة','رفع المثنى'],a:0,ex:'تُرفع بثبوت النون، وتُنصب وتُجزم بحذفها.'},
+'x-khulasa-4':{q:'الألف علامة <b>نصب</b> في:',o:['الأسماء الخمسة','المثنى','جمع المذكر السالم','الأفعال الخمسة'],a:0,ex:'رأيتُ أباكَ. أما في المثنى فالألف علامة رفع.'},
+'x-khulasa-5':{q:'الجملة التي جُزم فيها الفعل بحذف حرف العلة هي:',o:['لم يخشَ المؤمنُ إلا اللهَ','الطلابُ لم يفهموا الدرسَ','لم يسمعْ خالدٌ','لم ينمْ خالدٌ'],a:0,ex:'(يخشى) معتل الآخر فحُذفت ألفه. و(يفهموا) بحذف النون، و(يسمعْ) و(ينمْ) بالسكون.'},
+'x-nsum-1':{q:'معدود الأعداد من أحد عشر إلى تسعة وتسعين يكون:',o:['مفرداً منصوباً','جمعاً مجروراً','مفرداً مجروراً','جمعاً منصوباً'],a:0,ex:'مثل: أحدَ عشرَ كوكباً، تسعٌ وتسعون نعجةً.'},
+'x-nsum-2':{q:'الكتابة الصحيحة للرقم في جملة: (تقدّمَ للوظيفةِ 17 رجل) هي:',o:['سبعةَ عشرَ رجلاً','سبعَ عشرةَ رجلاً','سبعةَ عشرةَ رجلاً','سبعَ عشرَ رجلاً'],a:0,ex:'(رجل) مذكر: الجزء الأول يخالفه (سبعةَ)، والثاني يوافقه (عشرَ).'},
+'x-nsum-3':{q:'الكتابة الصحيحة للرقم في جملة: (في المستشفى 32 ممرضة) هي:',o:['اثنتان وثلاثون ممرضةً','اثنان وثلاثون ممرضةً','اثنتين وثلاثين ممرضةً','اثنتان وثلاثون ممرضاتٍ'],a:0,ex:'(ممرضة) مؤنث فيوافقها الجزء الأول (اثنتان)، والعدد مبتدأ مؤخر مرفوع، والمعدود مفرد منصوب.'},
+'x-nsum-4':{q:'الكتابة الصحيحة للرقم في جملة: (دفعتُ 100 دولار) هي:',o:['مئةَ دولارٍ','مئةَ دولاراً','مئةَ دولاراتٍ','مئةُ دولارٍ'],a:0,ex:'العدد مفعول به منصوب (مئةَ)، ومعدوده مفرد مجرور (دولارٍ).'},
+'x-nsum-5':{q:'الكتابة الصحيحة للرقم في جملة: (اشتريتُ 4 كتاب) هي:',o:['أربعةَ كتبٍ','أربعَ كتبٍ','أربعةَ كتاباً','أربعَ كتاباً'],a:0,ex:'(كتاب) مذكر فيخالفه العدد (أربعةَ)، والمعدود جمع مجرور (كتبٍ).'},
+'x-nsum-6':{q:'العدد الذي تبقى صيغته ثابتة مع المذكر والمؤنث هو:',o:['خمسون','خمسة','اثنان','أحد عشر'],a:0,ex:'ألفاظ العقود ثابتة: خمسون رجلاً، خمسون امرأةً.'}
+};
+</script>
+
+<script>
+/* ===== الوحدات والدروس =====
+   id ثابت لا يتغير لأن تقدّم الطالب محفوظ به */
+const CH=[
+{icon:'📝',title:'الجملة العربية',lessons:[
+{id:'kalima',t:'الكلمة العربية',p:'20 – 22',qs:['1-4','1-5','1-6','1-7','2-2','2-3','2-4','2-5','2-6'],body:
+TREE('الكلمة العربية',[['اسم','يدل على شخص أو شيء أو معنى بلا زمن<br>{g:طالب، مدينة، علم}'],['فعل','يدل على حدث في زمن<br>{r:كتبَ، يكتبُ، اكتبْ}'],['حرف','لا يظهر معناه إلا مع غيره<br>{b:في، هل، لم، إنّ}']])+
+S('🔎','كيف تميّز بين الأنواع الثلاثة؟')+
+TB(['النوع','علاماته','أمثلة'],[['[[الاسم]]','يقبل (الـ)، أو التنوين، أو حرف الجر، أو النداء','{g:الـ}كتاب، كتا{g:بٌ}، {g:في} البيتِ، {g:يا} طالبُ'],['[[الفعل]]','يقبل تاء الفاعل، أو تاء التأنيث الساكنة، أو (قد) و(السين) و(سوف)','ذهبـ{r:تُ}، ذهبـ{r:تْ}، {r:قد} حضرَ، {r:سـ}يكتبُ'],['[[الحرف]]','لا يقبل علامات الاسم ولا علامات الفعل','مِن، إلى، هل، لن']])+
+S('⏱️','أنواع الفعل')+
+TILES(3,[['ماضٍ','حدث وقع وانتهى: {r:كتبَ}'],['مضارع','حدث في الحاضر أو المستقبل: {r:يكتبُ}'],['أمر','طلب القيام بالحدث: {r:اكتبْ}']])+
+S('⚖️','النكرة والمعرفة')+
+TILES(2,[['❔ النكرة','ما دل على شيء <b>غير معين</b>: طالب، مدينة، شارع، جامعة'],['📍 المعرفة','ما دل على شيء <b>معين</b>: سالم، مكة، صحيفة عكاظ، الأزهر']])+
+S('🗂️','أنواع المعارف السبعة')+
+TB(['النوع','كيف تعرفه؟','أمثلة'],[['العَلَم','اسم شخص أو مكان بعينه','أحمد، هند، أبو بكر، جدة، أُحد'],['المعرّف بـ(الـ)','نكرة دخلت عليها (الـ)','الرجل، المدير، الكتاب'],['المضاف إلى معرفة','نكرة أُضيفت إلى معرفة','{g:كتابُ} الطالبِ، {g:قلمُ} المعلمِ، {g:ابنـ}ي'],['الضمير','يحل محل الاسم','هو، نحن، ذهبـ{g:تُ}'],['الاسم الموصول','يحتاج إلى جملة بعده توضحه','الذي، التي، الذين، اللاتي'],['اسم الإشارة','يشير إلى شيء معين','هذا، هذه، ذلك، تلك، هؤلاء'],['المنادى','نكرة صارت معينة لأنك تناديها وتقصدها','يا {g:طالبُ} ذاكرْ']])+
+KEYB('القاعدة المختصرة','كل اسم ليس من هذه الأنواع السبعة فهو نكرة.')+
+S('👤','الضمائر')+
+TILES(2,[['منفصلة','تُكتب مستقلة: أنا، نحن، أنتَ، أنتِ، أنتما، أنتم، أنتن، هو، هي، هما، هم، هن'],['متصلة','تلتصق بآخر الكلمة: ذهبـ{r:تُ}، ذهبـ{r:نا}، ذهبـ{r:وا}، أعطا{r:ه}، أعطا{r:ك}']])+
+WARN('المضاف إلى نكرة ليس معرفة','(كتابُ الطالبِ) معرفة لأن {g:الطالب} معرفة، أما (كتابُ طالبٍ) فيبقى نكرة لأن {r:طالب} نكرة.')},
+{id:'ismiya',t:'الجملة الاسمية: المبتدأ والخبر',p:'23 – 26',qs:['1-9','1-10','2-8','2-9'],body:
+TREE('الجملة العربية نوعان',[['جملة اسمية','تبدأ باسم<br>{g:مبتدأ} + {b:خبر}'],['جملة فعلية','تبدأ بفعل<br>{r:فعل} + {b:فاعل}']])+
+S('📌','أساسيات الجملة الاسمية')+
+UL(['تتكون من [[المبتدأ]] و[[الخبر]].','المبتدأ يقع في بداية الجملة، والخبر يأتي بعده ليخبر عنه.','المبتدأ والخبر <b>مرفوعان</b>.','المبتدأ يجب أن يكون <b>معرفة</b> (وله استثناء في الدرس التالي).'])+
+EX(['{g:العلمُ} {b:نورٌ}','{g:الطريقُ} {b:طويلٌ}','{g:أرضُ} الوطنِ {b:غاليةٌ}','{g:طلابُ} الجامعةِ {b:متفوقونَ}','{g:السيارةُ} التي بجوارِ المنزلِ {b:جديدةٌ}'])+
+WARN('الخبر ليس دائماً الكلمة الثانية','في (السيارةُ التي بجوارِ المنزلِ جديدةٌ) الخبر هو {b:جديدةٌ}. اسأل نفسك: ما الذي أخبرتنا به الجملة عن المبتدأ؟')+
+S('🟢','أنواع المبتدأ')+
+TB(['النوع','أمثلة'],[['اسم ظاهر','{g:محمدٌ} مبدعٌ، {g:المعلمُ} متمكنٌ'],['ضمير منفصل','{g:نحنُ} طلابٌ، {g:هم} مستعدون'],['اسم إشارة','{g:هذه} طالبةٌ، {g:ذلكَ} القادمُ أخوكَ'],['اسم موصول','{g:الذي} أنقذك من الغرق سباحٌ ماهرٌ، {g:الذين} يبتسمون للناس محبوبون']])+
+S('🔵','أنواع الخبر','عليها أربعة أسئلة في البنك')+
+TB(['النوع','كيف تعرفه؟','أمثلة'],[['اسم ظاهر','كلمة واحدة تخبر عن المبتدأ','هذا {b:محمدٌ}، أنت {b:طالبٌ}'],['جملة فعلية','الخبر يبدأ بفعل','الموظفُ {b:يجلسُ خلفَ مكتبِهِ}، الولدُ {b:يأكلُ}'],['جملة اسمية','الخبر نفسه مبتدأ وخبر، وفيه ضمير يعود على المبتدأ الأول','المكتبُ {b:فرشُهُ جديدٌ}، الكرسيُّ {b:لونُهُ أسودُ}'],['شبه جملة: جار ومجرور','الخبر يبدأ بحرف جر','الكتابُ {b:في الدرجِ}، القلمُ {b:على الطاولةِ}'],['شبه جملة: ظرف','الخبر يبدأ بظرف','المعلمُ {b:داخلَ القاعةِ}، السيارةُ {b:تحتَ المظلةِ}']])+
+TIP('طريقة سريعة','انظر إلى <b>أول كلمة في الخبر</b>: فعل ← جملة فعلية، حرف جر أو ظرف ← شبه جملة، اسم بعده خبر له ← جملة اسمية.')},
+{id:'taqdim',t:'تقدّم الخبر على المبتدأ',p:'25',qs:['1-8','2-10'],body:
+KEYB('متى يتقدم الخبر؟','من حالات تقدّم الخبر أن يكون المبتدأ [[نكرة]] والخبر [[شبه جملة]] (جار ومجرور أو ظرف).')+
+RULE('الترتيب في هذه الحالة','{b:خبر (شبه جملة)} + {g:مبتدأ (نكرة)}')+
+TB(['الجملة','الخبر المقدّم','المبتدأ المؤخّر'],[['في بيتنا ضيفٌ','{b:في بيتنا} (جار ومجرور)','{g:ضيفٌ}'],['على الجدارِ عصفورٌ','{b:على الجدارِ} (جار ومجرور)','{g:عصفورٌ}'],['أمامَ البحرِ سائحٌ','{b:أمامَ البحرِ} (ظرف)','{g:سائحٌ}'],['خلفَ البابِ متسولٌ','{b:خلفَ البابِ} (ظرف)','{g:متسولٌ}'],['وسطَ الجامعةِ مكتبةٌ','{b:وسطَ الجامعةِ} (ظرف)','{g:مكتبةٌ}']])+
+WARN('لا تنخدع بالترتيب','الكلمة الأولى ليست المبتدأ دائماً. إذا بدأت الجملة بحرف جر أو ظرف، فابحث عن الاسم المرفوع النكرة بعده، فهو المبتدأ.')},
+{id:'inna',t:'إنّ وأخواتها (الحروف الناسخة)',p:'27 – 28',qs:['1-11','2-11'],body:
+KEYB('العمل','تدخل على الجملة الاسمية <b>فتنصب المبتدأ وترفع الخبر</b>.')+
+RULE('القاعدة','{r:إنّ} + {g:اسمها منصوب} + {b:خبرها مرفوع}')+
+S('📋','الحروف الستة')+EX(['{r:إنَّ}','{r:أنَّ}','{r:ليتَ}','{r:لعلَّ}','{r:كأنَّ}','{r:لكنَّ}'])+
+TB(['قبل','بعد'],[['القناعةُ كنزٌ','{r:إنَّ} {g:القناعةَ} {b:كنزٌ}'],['الظلامُ دامسٌ','أدركتُ {r:أنَّ} {g:الظلامَ} {b:دامسٌ}'],['الجامعةُ قريبةٌ','{r:ليتَ} {g:الجامعةَ} {b:قريبةٌ}'],['المريضُ نائمٌ','{r:لعلَّ} {g:المريضَ} {b:نائمٌ}'],['المقاتلُ أسدٌ','{r:كأنَّ} {g:المقاتلَ} {b:أسدٌ}'],['الأثاثُ قديمٌ','الفندقُ جميلٌ {r:لكنَّ} {g:الأثاثَ} {b:قديمٌ}']])+
+TIP('للتذكر','(إنّ) مفتوحة النون، فهي تفتح ما بعدها مباشرة: إنَّ الطالبَ. وكان عكسها تماماً.')},
+{id:'kana',t:'كان وأخواتها (الأفعال الناسخة)',p:'27 – 28',qs:['1-12','1-13','2-12','2-13'],body:
+KEYB('العمل','تدخل على الجملة الاسمية <b>فترفع المبتدأ وتنصب الخبر</b>.')+
+RULE('القاعدة','{r:كان} + {g:اسمها مرفوع} + {b:خبرها منصوب}')+
+S('📋','الأفعال الناسخة في المنهج')+EX(['{r:كان}','{r:صار}','{r:أصبح}','{r:أضحى}','{r:أمسى}','{r:بات}','{r:ليس}','{r:ظلّ}','{r:ما دام}','{r:ما زال}'])+
+TB(['قبل','بعد'],[['البردُ شديدٌ','{r:كان} {g:البردُ} {b:شديداً}'],['العنبُ زبيبٌ','{r:صار} {g:العنبُ} {b:زبيباً}'],['الكتابُ نادرٌ','{r:أصبح} {g:الكتابُ} {b:نادراً}'],['المطرُ غزيرٌ','{r:بات} {g:المطرُ} {b:غزيراً}'],['الفقرُ عيبٌ','{r:ليس} {g:الفقرُ} {b:عيباً}'],['الجوُّ معتدلٌ','سأخرجُ {r:ما دام} {g:الجوُّ} {b:معتدلاً}']])+
+S('⚖️','مقارنة إنّ وكان')+
+TB(['','إنّ وأخواتها','كان وأخواتها'],[['النوع','حروف ناسخة','أفعال ناسخة'],['المبتدأ (اسمها)','منصوب','مرفوع'],['الخبر (خبرها)','مرفوع','منصوب'],['مثال','إنَّ الطالبَ مجتهدٌ','كان الطالبُ مجتهداً']])+
+WARN('انتبه','(ليس) و(ما دام) و(ما زال) من أخوات <b>كان</b>، أما (ليت) و(لعل) و(لكنّ) فمن أخوات <b>إنّ</b>.')},
+{id:'lazim',t:'الجملة الفعلية: الفعل اللازم والمتعدي',p:'28 – 29',qs:['1-14','1-15','2-14','2-15'],body:
+KEYB('الجملة الفعلية','تتكون من {r:فعل} و{b:فاعل}، وقد تحتاج إلى مفعول به أو مفعولين حسب طبيعة الفعل.')+
+EX(['{r:درسَ} {b:الطالبُ}','{r:كتبَ} {b:المؤلفُ}','{r:شربَ} {b:العطشانُ}'])+
+TREE('الفعل',[['لازم','لا يقبل مفعولاً به<br>{r:قامَ} {b:المديرُ}'],['متعدٍّ إلى مفعول','ينصب مفعولاً واحداً<br>{r:كتبَ} {b:الموظفُ} {g:تقريراً}'],['متعدٍّ إلى مفعولين','ينصب مفعولين<br>{r:منحَ} {b:المديرُ} {g:الموظفَ} {o:جائزةً}']])+
+S('📋','أمثلة المنهج')+
+TB(['النوع','أمثلة'],[['لازم','{r:جلسَ} الوكيلُ، {r:سافرَ} المعلمُ، {r:ذهبَ} الطالبُ، {r:فرِحَ} الناجحُ، {r:نامَ} خالدٌ، {r:ماتَ} المريضُ'],['متعدٍّ إلى مفعول','{r:ركلَ} اللاعبُ {g:الكرةَ}، {r:فهمَ} الطالبُ {g:المحاضرةَ}، {r:أكلَ} أحمدُ {g:تفاحةً}'],['متعدٍّ إلى مفعولين','{r:أهدى} محمدٌ {g:ابنَه} {o:سيارةً}، {r:سقى} جعفرٌ {g:المسافرَ} {o:ماءً}، {r:رزقَ} اللهُ {g:محمداً} {o:ولداً}، {r:وهبَ} اللهُ {g:الإنسانَ} {o:عقلاً}، {r:علَّمَ} الأستاذُ {g:الطالبَ} {o:درساً}']])+
+TIP('اختبار سريع','اسأل بعد الفعل والفاعل: «ماذا؟» أو «مَن؟». إن لم يكن للسؤال معنى (قامَ المديرُ ماذا؟) فالفعل لازم.')},
+{id:'illa',t:'الفعل الصحيح والمعتل',p:'30',qs:['1-16'],body:
+TILES(2,[['✅ صحيح الآخر','ينتهي بحرف صحيح لا بحرف علة، مثل: يركضُ، يلعبُ'],['🩹 معتل الآخر','ينتهي بأحد حروف العلة: {r:ا، و، ي}، مثل: يخش{r:ى}، يدع{r:و}، يجر{r:ي}']])+
+KEYB('لماذا يهمنا هذا؟','لأن علامة جزم الفعل المضارع تختلف: الصحيح يُجزم بالسكون، والمعتل يُجزم بحذف حرف العلة (راجع درس علامات جزم الفعل المضارع).')+
+WARN('ننظر إلى آخر حرف فقط','(يقوم) و(يبيع) فيهما حرف علة قبل الآخر، لكن آخرهما حرف صحيح، فهما صحيحا الآخر.')},
+{id:'mudari',t:'إعراب الفعل المضارع: رفع ونصب وجزم',p:'30 – 31',qs:['1-19'],body:
+KEYB('أيّ الأفعال معرب؟','الماضي والأمر <b>مبنيان</b>. المضارع <b>معرب</b> بشرط ألا تتصل به نون التوكيد أو نون النسوة.')+
+TREE('الفعل المضارع',[['يُرفع','إذا لم يسبقه ناصب ولا جازم<br>يذهبُ الطالبُ إلى الجامعة'],['يُنصب','بعد أدوات النصب<br>{r:أنْ، لنْ، كي}<br>{r:لن} يذهبَ محمدٌ'],['يُجزم','في ثلاث حالات<br>{r:لم} يرسبْ أحمد']])+
+S('🔒','حالات الجزم الثلاث')+
+TB(['الحالة','التوضيح','أمثلة'],[['أولاً: بعد حرف جزم','{r:لم، لا الناهية}: تجزم فعلاً واحداً','{r:لم} يرسبْ أحمد، {r:لا} تكتبْ على الجدار'],['ثانياً: بعد أداة شرط','{r:إنْ، مَن}: تجزم فعلين، والثاني مشروط بالأول','{r:إنْ} تجتهدْ تنجحْ، {r:مَن} يجتهدْ ينجحْ'],['ثالثاً: جواباً للطلب','بعد {r:الأمر} أو {r:النهي}','ذاكرْ {g:تنجحْ}، ركّزْ {g:تفهمْ}، لا تكذبْ {g:تفزْ} بمحبة الآخرين']])+
+WARN('الفعلان في (لا تكذبْ تفزْ)','{r:تكذبْ} مجزوم بلا الناهية، أما {g:تفزْ} فمجزوم لأنه جواب الطلب. سببان مختلفان في جملة واحدة.')},
+{id:'jazm',t:'علامات جزم الفعل المضارع',p:'32',qs:['1-17','1-18','2-22','2-24'],body:
+TB(['نوع الفعل','علامة الجزم','أمثلة'],[['صحيح الآخر','{r:السكون الظاهر}','لم يسمعْ، لا تكذبْ، إن تدرسْ تنجحْ'],['معتل الآخر','{r:حذف حرف العلة}','يخشى ← لم يخشَ، يدعو ← لم يدعُ، يرمي ← لم يرمِ'],['ما قبل آخره حرف علة','{r:السكون} مع حذف حرف العلة','ينامُ ← لم ينمْ، يقومُ ← لم يقمْ، يبيعُ ← لم يبعْ'],['من الأفعال الخمسة','{r:حذف النون}','لم يلعبا، لا تلعبوا، إن تلعبي ترسبي']])+
+C('warn','🎯','الفرق بين (لم يرمِ) و(لم يقمْ)',UL(['<b>يرمي</b>: حرف العلة هو الحرف <b>الأخير</b>، فحذفه هو علامة الجزم.','<b>يقوم</b>: حرف العلة <b>قبل</b> الأخير، فعلامة الجزم السكون على الميم، وحُذفت الواو لالتقاء الساكنين.']))+
+TIP('خطوات الحل','<b>أولاً:</b> هل اتصلت بالفعل واو الجماعة أو ألف الاثنين أو ياء المخاطبة؟ ← حذف النون.<br><b>ثانياً:</b> هل آخره حرف علة؟ ← حذف حرف العلة.<br><b>ثالثاً:</b> غير ذلك ← السكون.')},
+{id:'fail',t:'الفاعل وأنواعه',p:'32 – 33',qs:['1-20','2-20','2-23'],body:
+KEYB('تعريف الفاعل','اسم يأتي بعد فعل تام مبني للمعلوم، وهو الذي قام بالفعل، وهو <b>مرفوع دائماً</b>.')+
+S('🧩','أنواع الفاعل')+
+TB(['النوع','مثال'],[['اسم ظاهر: مفرد','فازَ {b:العاملُ}'],['اسم ظاهر: مثنى','فازَ {b:العاملانِ}'],['اسم ظاهر: جمع تكسير','فازَ {b:العمالُ}'],['اسم ظاهر: جمع مذكر سالم','فازَ {b:العاملونَ}'],['اسم ظاهر: جمع مؤنث سالم','فازت {b:العاملاتُ}'],['ضمير منفصل','ما جاء إلا {b:هو}'],['ضمير متصل','جلسـ{b:تُ} عند الباب (التاء)، ذهبـ{b:نا} (نا)'],['ضمير مستتر','كتبَ الدرسَ (الفاعل تقديره: هو)'],['اسم إشارة','ذهبَ {b:هؤلاءِ} إلى الجامعة'],['اسم موصول','جاء {b:الذي} تأخرَ']])+
+S('🔤','علامات رفع الفاعل')+
+TREE('الفاعل مرفوع',[['بالضمة','المفرد: جاء الطالبُ<br>جمع التكسير: جاء الطلابُ<br>جمع المؤنث السالم: جاءت الطالباتُ'],['بالألف','المثنى: سافر الصديقانِ'],['بالواو','الأسماء الخمسة: جاء أبوك<br>جمع المذكر السالم: انتصر المسلمون']])+
+WARN('ملاحظة مهمة (عليها سؤالان)','إذا تقدم الفاعل على الفعل تحولت الجملة من <b>فعلية</b> إلى <b>اسمية</b>.')},
+{id:'naib',t:'نائب الفاعل والمبني للمجهول',p:'34 – 35',qs:['1-21','1-22','2-21'],body:
+KEYB('الفكرة','إذا حُذف الفاعل فلا بد من شيء ينوب عنه ويحل محله، ويكون <b>مرفوعاً مثله</b>. وغالباً ينوب عنه <b>المفعول به</b>، بعد تعديل الفعل ليصير مبنياً للمجهول.')+
+S('🔄','تحويل الفعل إلى المجهول')+
+TB(['الفعل','التغيير','أمثلة'],[['الماضي','{r:ضم أوله وكسر ما قبل آخره}','أَكَلَ ← أُكِلَ، سَمِعَ ← سُمِعَ، أَكْرَمَ ← أُكْرِمَ'],['المضارع','{r:ضم أوله وفتح ما قبل آخره}','يَأْكُلُ ← يُؤْكَلُ، يَسْمَعُ ← يُسْمَعُ، يُكْرِمُ ← يُكْرَمُ']])+
+S('📋','أمثلة على الجملة كاملة')+
+TB(['مبني للمعلوم','مبني للمجهول'],[['كَتَبَ التلميذُ {g:الواجبَ}','كُتِبَ {b:الواجبُ}'],['يَكتُبُ التلميذُ {g:الواجبَ}','يُكتَبُ {b:الواجبُ}'],['عاقبَ المديرُ {g:المهملَ}','عُوقِبَ {b:المهملُ}'],['كافأَ المسؤولُ {g:الفائزينَ}','كُوفِئَ {b:الفائزونَ}'],['شاهدَ الحاضرون {g:أخاك}','شُوهِدَ {b:أخوك}'],['يفتحُ الرجلُ {g:البابَ}','يُفتَحُ {b:البابُ}']])+
+WARN('وإذا لم يوجد مفعول به؟','ينوب عن الفاعل [[الجار والمجرور]] إن وُجدا، مثل: نُفِخَ {b:في الصورِ}، قُبِضَ {b:على السارقِ}.')+
+TIP('لا تنسَ علامة الرفع','المفعول به المنصوب بالياء (الفائزينَ) يصير مرفوعاً بالواو (الفائزونَ) لأنه جمع مذكر سالم.')},
+{id:'mafail',t:'المفاعيل',p:'36',qs:['1-23','1-24','1-25','2-18','2-19','2-25'],body:
+KEYB('المفاعيل','أسماء <b>منصوبة</b>، ونعرف نوع كل منها من السؤال الذي تجيب عنه.')+
+TB(['المفعول','ما هو؟','اسأل','أمثلة'],[['[[المفعول به]]','اسم يقع عليه فعل الفاعل، واحد أو اثنان','ماذا؟ مَن؟','استقبلَ المديرُ {g:الضيفَ}، منحَ المديرُ {g:الضيفَ} {g:شهادةً}'],['[[المفعول المطلق]]','مصدر الفعل يأتي بعده','هل هو من لفظ الفعل؟','حذرتُه {g:تحذيراً}'],['[[المفعول لأجله]]','اسم يبين سبب وقوع الفعل','لماذا؟','سافرتُ {g:طلباً} للراحة، ذاكرتُ {g:رغبةً} في النجاح'],['[[المفعول فيه]] (الظرف)','يبين زمان الفعل أو مكانه','متى؟ أين؟','سافرتُ {g:صباحَ} اليومِ، وقفتُ {g:أمامَ} المدير']])+
+S('🔁','أغراض المفعول المطلق')+
+TILES(3,[['للتأكيد','حذرتُه {g:تحذيراً}، ضربتُه {g:ضرباً}'],['لبيان النوع','نمتُ {g:نوماً} عميقاً، فرحتُ {g:فرحاً} شديداً'],['لبيان العدد','قرأتُ القصةَ {g:قراءتين}']])+
+S('🕒','نوعا المفعول فيه')+
+TILES(2,[['ظرف زمان','صباح، مساء، شتاءً، صيفاً، غداً، شهراً، يومَ، سنةً<br>أراك {g:غداً}، يشتد الحرُّ {g:صيفاً}'],['ظرف مكان','أمامَ، خلفَ، فوقَ، تحتَ، وسطَ، عندَ، قربَ، حولَ<br>صليتُ {g:خلفَ} الإمام، طفتُ {g:حولَ} الكعبة']])+
+WARN('المطلق أم لأجله؟','كلاهما مصدر. إن كان من لفظ الفعل نفسه فهو <b>مطلق</b> (صفقتُ {g:تصفيقاً})، وإن كان من لفظ آخر ويبين السبب فهو <b>لأجله</b> (صفقتُ {g:تشجيعاً}).')}
+]},
+
+{icon:'🎨',title:'الإعراب وحركاته',lessons:[
+{id:'mabni',t:'المعرب والمبني',p:'38 – 39',qs:['1-1','1-2','1-3','2-1','2-7'],body:
+TILES(2,[['🔄 المعرب','يتغير شكل آخره بتغير موقعه الإعرابي.<br>فازَ الطلا{r:بُ}، استقبلتُ الطلا{r:بَ}، ذهبتُ إلى الطلا{r:بِ}'],['🧱 المبني','يلزم آخره حالة واحدة مهما تغير موقعه، ويكون في محل رفع أو نصب أو جر.<br>فازَ {b:هؤلاءِ}، استقبلتُ {b:هؤلاءِ}، ذهبتُ إلى {b:هؤلاءِ}']])+
+TREE('الكلمة العربية',[['الاسم','الأصل فيه الإعراب<br>والقليل مبني'],['الفعل','الماضي: مبني دائماً<br>الأمر: مبني دائماً<br>المضارع: معرب غالباً'],['الحرف','مبني دائماً']])+
+S('🧱','الأسماء المبنية')+
+TB(['النوع','أمثلة'],[['الضمائر','أنا، نحنُ، هوَ، هيَ، همْ، أنتَ، أنتِ، أنتمْ'],['أدوات الشرط','مَنْ، ما، مهما، كيفما، أينما، حيثما'],['أسماء الاستفهام','مَنْ، ما، متى، أينَ، كمْ، كيفَ، لماذا'],['أسماء الإشارة','هذا، هذهِ، هؤلاءِ، ذلكَ، تلكَ، أولئكَ'],['الأسماء الموصولة','الذي، التي، الذينَ، اللاتي، اللواتي، اللائي']])+
+S('⚙️','البناء والإعراب في الأفعال')+
+TB(['الفعل','حكمه','أمثلة'],[['الماضي','مبني دائماً، غالباً على الفتح','كتبَ، أكلَ، سمعَ'],['الأمر','مبني دائماً، غالباً على السكون','اكتبْ، كُلْ، اسمعْ'],['المضارع','معرب غالباً','يكتبُ، لن يكتبَ، لم يكتبْ'],['المضارع مع نون النسوة','مبني على السكون','الطالباتُ يكتبْنَ، لن يكتبْنَ، لم يكتبْنَ']])+
+KEYB('الحروف','جميع الحروف مبنية: حروف الجر والنصب والجزم والعطف، وأكثرها ساكن، مثل: مِنْ، عنْ، أنْ، لنْ، لمْ، أوْ.')},
+{id:'asliya',t:'أنواع الإعراب وعلاماته الأصلية',p:'40',qs:['x-asliya-1','x-asliya-2','x-asliya-3','x-asliya-4','x-asliya-5'],body:
+TB(['نوع الإعراب','علامته الأصلية','يكون في'],[['[[الرفع]]','{r:الضمة}','الأسماء والأفعال'],['[[النصب]]','{r:الفتحة}','الأسماء والأفعال'],['[[الجر]]','{r:الكسرة}','الأسماء فقط'],['[[الجزم]]','{r:السكون}','الأفعال فقط']])+
+TIP('للتذكر','لا يوجد فعل مجرور، ولا يوجد اسم مجزوم.')+
+KEYB('العلامات الفرعية','في حالات محددة تقوم علامات أخرى مقام الأصلية. وهذه الحالات هي: المثنى، وجمع المذكر السالم، وجمع المؤنث السالم، والأسماء الخمسة، والأفعال الخمسة، والمضارع المعتل الآخر. وهي موضوع الدروس التالية.')},
+{id:'muthanna',t:'المثنى',p:'40 – 41',qs:['x-muthanna-1','x-muthanna-2','x-muthanna-3','x-muthanna-4','x-muthanna-5'],body:
+KEYB('تعريفه','كل اسم دلّ على اثنين أو اثنتين بزيادة ألف ونون أو ياء ونون في آخره، مثل: معلمان / معلمَين.')+
+TREE('المثنى',[['يُرفع بالألف','نجح طالبـ{r:ا}ن'],['يُنصب بالياء','أكرمتُ طالبَـ{r:يـ}ن'],['يُجر بالياء','سلمتُ على طالبَـ{r:يـ}ن']])+
+S('✂️','حكم النون')+'<p>نون المثنى ليس لها محل من الإعراب، و<b>تُحذف عند الإضافة</b>:</p>'+
+EX(['جاء {g:طالبا} الكليةِ','هذان {g:كتابا} العلومِ','فاز المؤلفُ {g:بجائزتَي} المسابقةِ','اجتمعتُ {g:بصديقَيْ} أخيك'])+
+S('➕','الملحق بالمثنى')+'<p>كلمات تُعرب إعراب المثنى وإن لم تتوافر فيها شروطه:</p>'+
+EX(['{b:اثنان}','{b:اثنتان}','{b:هذان}','{b:هاتان}','{b:اللذان}','{b:اللتان}'])+
+TIP('ستحتاجه لاحقاً','(اثنان) و(اثنتان) أساس فهم العدد اثني عشر في الوحدة الثالثة.')},
+{id:'mudhakkar',t:'جمع المذكر السالم',p:'42 – 43',qs:['x-mudhakkar-1','x-mudhakkar-2','x-mudhakkar-3','x-mudhakkar-4','x-mudhakkar-5'],body:
+KEYB('تعريفه','كل اسم دلّ على أكثر من اثنين بزيادة واو ونون أو ياء ونون في آخر الاسم المفرد، مثل: المعلمون، المعلمِين.')+
+TREE('جمع المذكر السالم',[['يُرفع بالواو','حضر الموظفـ{r:و}ن'],['يُنصب بالياء','خاطبتُ الموظفِـ{r:يـ}ن'],['يُجر بالياء','رحبتُ بالموظفِـ{r:يـ}ن']])+
+S('✂️','حكم النون')+'<p>ليس لها محل من الإعراب، و<b>تُحذف عند الإضافة</b>:</p>'+
+EX(['فاز {g:لاعبو} الكرةِ','أكرمتُ {g:مدربِي} الكليةِ','هؤلاء {g:مهندسو} الطرقِ','قرأتُ عن {g:مسلمِي} الهندِ'])+
+S('➕','الملحق بجمع المذكر السالم')+'<p>أهمها [[ألفاظ العقود]]: عشرون، ثلاثون ... إلى تسعين.</p>'+
+EX(['جاء {b:أربعون} طالباً','رأيتُ {b:ثلاثين} طالباً','سلمتُ على {b:عشرين} طالباً'])+
+WARN('المثنى أم الجمع؟','كلاهما ينتهي بياء ونون في النصب والجر. ما قبل الياء <b>مفتوح</b> في المثنى (معلمَين)، و<b>مكسور</b> في الجمع (معلمِين).')},
+{id:'muannath',t:'جمع المؤنث السالم',p:'43 – 44',qs:['x-muannath-1','x-muannath-2','x-muannath-3','x-muannath-4','x-muannath-5'],body:
+KEYB('تعريفه','كل اسم دلّ على أكثر من اثنتين بزيادة ألف وتاء في آخره، مثل: الطالبات، المعلمات، الجامعات.')+
+TREE('جمع المؤنث السالم',[['يُرفع بالضمة','فازت المجتهدا{r:تُ}'],['يُنصب بالكسرة','كرّمتُ المجتهدا{r:تِ}'],['يُجر بالكسرة','رحبتُ بالمجتهدا{r:تِ}']])+
+WARN('موضع الخطأ الشائع','النصب هنا <b>بالكسرة لا بالفتحة</b>. وهذه هي العلامة الفرعية الوحيدة فيه، لأن الضمة والكسرة في الرفع والجر أصليتان.')+
+TB(['الحالة','مع جمع التكسير','مع جمع المؤنث السالم'],[['رفع','جاء الطلا{b:بُ}','والطالبا{r:تُ}'],['نصب','رأيتُ الطلا{b:بَ}','والطالبا{r:تِ}'],['جر','استمعتُ إلى الطلا{b:بِ}','والطالبا{r:تِ}']])+
+TIP('ليست كل كلمة آخرها ألف وتاء جمع مؤنث سالماً','يُشترط أن تكون الألف والتاء <b>زائدتين</b>. (أبيات) و(أصوات) و(أوقات) التاء فيها أصلية من المفرد (بيت، صوت، وقت)، فهي جمع تكسير وتُنصب بالفتحة.')},
+{id:'asma5',t:'الأسماء الخمسة',p:'44 – 45',qs:['x-asma5-1','x-asma5-2','x-asma5-3','x-asma5-4','x-asma5-5'],body:
+KEYB('ما هي؟','أب، أخ، حم، فو، ذو. وتُعرب <b>بالأحرف</b> نيابة عن الحركات.')+
+TREE('الأسماء الخمسة',[['تُرفع بالواو','محمدٌ ذ{r:و} خلقٍ'],['تُنصب بالألف','رأيتُ أخـ{r:ا}ك'],['تُجر بالياء','تكلمتُ مع أبـ{r:يـ}ك']])+
+S('📏','شرطان لهذا الإعراب')+
+TB(['الشرط','مثال متحقق','إذا لم يتحقق'],[['أن يكون الاسم <b>مفرداً</b>','جاء {g:أبوك}','المثنى والجمع يُعربان إعرابهما: {o:أخواك} قادمان، وجاءَ {o:إخوةُ} يوسفَ'],['أن يكون <b>مضافاً</b> إلى اسم ظاهر أو ضمير (غير ياء المتكلم)','رأيتُ {g:أبا} محمدٍ، رأيتُ {g:أباك}','يُعرب بالحركات الأصلية: {o:أخٌ} كريمٌ، ابنُ {o:أخٍ} كريم']])+
+WARN('ياء المتكلم','(جاء أبي وأخي): مضاف إلى ياء المتكلم، فلا يُعرب بالأحرف.')+
+S('📋','أمثلة')+
+TB(['الرفع بالواو','النصب بالألف','الجر بالياء'],[['كان {r:أبو} بكرٍ أولَ خليفة','ما كان محمدٌ {r:أبا} أحدٍ من رجالكم','وإذ قال إبراهيمُ {r:لأبيه} آزر'],['المؤمنُ {r:أخو} المؤمنِ','واذكر {r:أخا} عادٍ','يوم يفر المرء من {r:أخيه}'],['{r:حموهُ} {r:ذو} منصبٍ مهم','سمعتُ {r:حماكِ} يناديكِ','اتخذ من {r:حميكَ} أباً لك']])},
+{id:'afal5',t:'الأفعال الخمسة',p:'46 – 47',qs:['2-17'],body:
+KEYB('تعريفها','كل فعل مضارع اتصلت به [[واو الجماعة]] أو [[ألف الاثنين]] أو [[ياء المخاطبة]].')+
+TB(['الضمير المتصل','الصيغ'],[['واو الجماعة','هم يفعلـ{r:ون}، أنتم تفعلـ{r:ون}'],['ألف الاثنين','هما يفعلـ{r:ان}، أنتما تفعلـ{r:ان}'],['ياء المخاطبة','أنتِ تفعلـ{r:ين}']])+
+TREE('الأفعال الخمسة',[['تُرفع بثبوت النون','الطالبان يجتهدا{r:ن}'],['تُنصب بحذف النون','لن ترسبي'],['تُجزم بحذف النون','لا تسرفوا']])+
+TB(['الرفع','النصب','الجزم'],[['الطلابُ {g:يفهمون} الدرسَ','يودُّ الطلابُ أن {b:يفهموا} الدرسَ','الطلابُ لم {r:يفهموا} درسَ الأمس'],['هما {g:يلعبان} بالكرة','يودُّ الولدان أن {b:يلعبا} بالكرة','هما لم {r:يلعبا} من قبل'],['أنتِ {g:ترسمين} لوحةً جميلة','أريدكِ أن {b:ترسمي} لوحةً جميلة','أنتِ لم {r:ترسمي} منذ زمن']])+
+WARN('ليست كل نون من الأفعال الخمسة','(هنَّ يفعلْنَ) و(أنتنَّ تفعلْنَ) فيهما نون النسوة، فالفعل <b>مبني</b> وليس من الأفعال الخمسة. أما (أفعلُ، نفعلُ، يفعلُ، تفعلُ) فتُعرب بالعلامات الأصلية.')},
+{id:'mutal',t:'الفعل المضارع المعتل الآخر',p:'49',qs:['2-16'],body:
+KEYB('حكمه','كل مضارع آخره حرف علة (الألف أو الواو أو الياء). يُجزم <b>بحذف حرف العلة</b>، ويُعوَّض عنه بحركة تناسب الحرف المحذوف.')+
+TB(['الحرف المحذوف','الحركة المناسبة','مثال'],[['الألف','{r:الفتحة}','يسعى ← من يسـ{r:عَ} في الخير ينلِ الأجر'],['الواو','{r:الضمة}','يدعو ← من يد{r:عُ} اللهَ يجبه'],['الياء','{r:الكسرة}','يتقي ← من يتّـ{r:قِ} اللهَ يجعلْ له مخرجاً']])+
+TIP('وفي فعل الأمر أيضاً','يُحذف حرف العلة من آخره: ادعُ اللهَ بالثبات، اسعَ في الخير، اتقِ اللهَ.')},
+{id:'khulasa',t:'خلاصة علامات الإعراب الفرعية',p:'48 – 49',qs:['x-khulasa-1','x-khulasa-2','x-khulasa-3','x-khulasa-4','x-khulasa-5'],body:
+KEYB('جدول المراجعة','يجمع الدروس السابقة كلها. العلامات المكتوبة بالأحمر فرعية.')+
+TB(['الباب','الرفع','النصب','الجر','الجزم'],[['المثنى','{r:الألف}','{r:الياء}','{r:الياء}','–'],['جمع المذكر السالم','{r:الواو}','{r:الياء}','{r:الياء}','–'],['جمع المؤنث السالم','الضمة','{r:الكسرة}','الكسرة','–'],['الأسماء الخمسة','{r:الواو}','{r:الألف}','{r:الياء}','–'],['الأفعال الخمسة','{r:ثبوت النون}','{r:حذف النون}','–','{r:حذف النون}'],['المضارع المعتل الآخر','–','–','–','{r:حذف حرف العلة}']])+
+S('🔎','من العلامة إلى الباب')+
+TB(['العلامة','إذا دلّت على','فالكلمة'],[['الألف','رفع','مثنى'],['الألف','نصب','من الأسماء الخمسة'],['الواو','رفع','جمع مذكر سالم أو من الأسماء الخمسة'],['الياء','نصب','مثنى أو جمع مذكر سالم'],['الياء','جر','مثنى أو جمع مذكر سالم أو من الأسماء الخمسة'],['الكسرة','نصب','جمع مؤنث سالم']])}
+]},
+
+{icon:'🧮',title:'العدد',lessons:[
+{id:'n1',t:'العدد والمعدود، والعددان واحد واثنان',p:'50 – 51',qs:['1-26','2-26'],body:
+TILES(2,[['العدد','اسم يأتي للدلالة على مقدار الأشياء المعدودة.'],['المعدود','الشيء الذي يتم عدّه.']])+
+S('🧭','ثلاثة أسئلة لكل عدد','طبّقها في كل دروس هذه الوحدة')+
+UL(['هل العدد <b>يطابق</b> المعدود أم <b>يخالفه</b> في التذكير والتأنيث؟','ما <b>الموقع الإعرابي</b> للعدد؟','ما صيغة <b>المعدود</b>: مفرد أم جمع؟ وما حركته؟'])+
+S('🔹','العددان واحد واثنان')+
+RULE('القاعدة','{g:المعدود أولاً} ثم {b:العدد}، والعدد يطابقه في كل شيء')+
+UL(['المعدود <b>يجب</b> أن يتقدم على العدد.','العدد يطابق المعدود في <b>التذكير والتأنيث</b>.','العدد يطابق المعدود في <b>الإعراب</b>.'])+
+TB(['','مذكر','مؤنث'],[['واحد','جاء {g:رجلٌ} {b:واحدٌ}، كتبتُ {g:خطاباً} {b:واحداً}','جاءت {g:امرأةٌ} {b:واحدةٌ}، كتبتُ {g:رسالةً} {b:واحدةً}'],['اثنان','حضر {g:طالبانِ} {b:اثنانِ}، كتبتُ {g:خطابينِ} {b:اثنينِ}','حضرت {g:طالبتانِ} {b:اثنتانِ}، كتبتُ {g:رسالتينِ} {b:اثنتينِ}']])},
+{id:'n3',t:'الأعداد من ثلاثة إلى عشرة',p:'52',qs:['1-27','2-27'],body:
+RULE('القاعدة','{b:العدد يخالف المعدود} + {g:المعدود جمع مجرور}')+
+TB(['المعدود','العدد','أمثلة'],[['مذكر','مؤنث (بالتاء)','جاء {b:ثلاثةُ} {g:رجالٍ}، اشتريتُ {b:سبعةَ} {g:كتبٍ}، سلمتُ على {b:تسعةِ} {g:طلابٍ}'],['مؤنث','مذكر (بلا تاء)','جاءت {b:ثلاثُ} {g:نساءٍ}، اشتريتُ {b:سبعَ} {g:مجلاتٍ}، سلمتُ على {b:تسعِ} {g:طالباتٍ}']])+
+UL(['يُراعى الموقع الإعرابي للعدد: رفعاً ونصباً وجراً، كما في الأمثلة.','المعدود <b>جمع مجرور</b> دائماً.'])+
+WARN('انظر إلى مفرد المعدود','لا تحكم من شكل الجمع. (ليالٍ) مفردها {r:ليلة} مؤنث ← {b:سبعَ} ليالٍ، و(أيام) مفردها {r:يوم} مذكر ← {b:ثمانيةَ} أيامٍ.')},
+{id:'n11',t:'العددان أحد عشر واثنا عشر',p:'53',qs:['1-28','1-29','2-28','2-29'],body:
+RULE('القاعدة','{b:العدد يوافق المعدود بجزأيه} + {g:المعدود مفرد منصوب}')+
+TB(['','مع المذكر','مع المؤنث'],[['أحد عشر','{b:أحدَ عشرَ} {g:طالباً}','{b:إحدى عشرةَ} {g:طالبةً}'],['اثنا عشر (رفعاً)','هناك {b:اثنا عشرَ} {g:خطاباً}','هناك {b:اثنتا عشرةَ} {g:رسالةً}'],['اثنا عشر (نصباً)','قرأتُ {b:اثني عشرَ} {g:كتاباً}','قرأتُ {b:اثنتي عشرةَ} {g:قصةً}'],['اثنا عشر (جراً)','سلمتُ على {b:اثني عشرَ} {g:رجلاً}','سلمتُ على {b:اثنتي عشرةَ} {g:امرأةً}']])+
+S('🧱','البناء والإعراب')+
+TILES(2,[['العدد أحد عشر','مبني على <b>فتح الجزأين</b>، ولا يتغير بتغير موقعه.'],['العدد اثنا عشر','الجزء الأول <b>يُعرب إعراب المثنى</b> لأنه ملحق به: الألف رفعاً والياء نصباً وجراً. والجزء الثاني مبني على الفتح.']])+
+TIP('في العدد اثني عشر حدّد الموقع الإعرابي أولاً','فاعل أو مبتدأ ← اثنا / اثنتا. مفعول به أو مجرور ← اثني / اثنتي.')},
+{id:'n13',t:'الأعداد من ثلاثة عشر إلى تسعة عشر',p:'54',qs:['1-30','2-30'],body:
+RULE('القاعدة','{b:الجزء الأول يخالف} + {o:الجزء الثاني يوافق} + {g:المعدود مفرد منصوب}')+
+TB(['المعدود','الجزء الأول','الجزء الثاني','أمثلة'],[['مذكر','مؤنث','مذكر','جاء {b:ثلاثةَ} {o:عشرَ} {g:رجلاً}، {b:ستةَ} {o:عشرَ} {g:طالباً}'],['مؤنث','مذكر','مؤنث','جاءت {b:ستَّ} {o:عشرةَ} {g:امرأةً}، {b:أربعَ} {o:عشرةَ} {g:طالبةً}']])+
+KEYB('البناء','مبنية على <b>فتح الجزأين</b> في الرفع والنصب والجر: جاء ثلاثةَ عشرَ رجلاً، أُعجبتُ بخمسةَ عشرَ طالباً.')+
+TIP('علامة سريعة','التاء تظهر في <b>جزء واحد فقط</b>: في الأول مع المذكر، وفي الثاني مع المؤنث. لذلك (ثلاثةَ عشرةَ) و(ثلاثَ عشرَ) خطأ دائماً.')},
+{id:'n20',t:'ألفاظ العقود (من عشرين إلى تسعين)',p:'55',qs:['1-31','2-31'],body:
+RULE('القاعدة','{b:العدد ثابت مع المذكر والمؤنث} + {g:المعدود مفرد منصوب}')+
+'<p>وهي: عشرون، ثلاثون، أربعون، خمسون، ستون، سبعون، ثمانون، تسعون.</p>'+
+UL(['لا تتغير مع المعدود في التذكير والتأنيث.','تتغير <b>إعرابياً</b> لأنها ملحقة بجمع المذكر السالم: تُرفع بالواو، وتُنصب وتُجر بالياء.','المعدود مفرد منصوب.'])+
+TB(['الموقع','مذكر','مؤنث'],[['رفع','أقبلَ {b:عشرون} {g:رجلاً}','أقبلت {b:عشرون} {g:امرأةً}'],['نصب','رأيتُ {b:ثلاثين} {g:رجلاً}','رأيتُ {b:ثلاثين} {g:امرأةً}'],['جر','ذهبتُ مع {b:سبعين} {g:باحثاً}','ذهبتُ مع {b:سبعين} {g:باحثةً}']])},
+{id:'n21',t:'الأعداد المعطوفة (من واحد وعشرين إلى تسعة وتسعين)',p:'56 – 57',qs:['1-32','1-33','2-32'],body:
+KEYB('الفكرة','الجزء الأول يتبع قاعدة الآحاد، والجزء الثاني من ألفاظ العقود وهو <b>ثابت</b>، والمعدود <b>مفرد منصوب</b> دائماً.')+
+S('🟢','إذا كان الآحاد واحداً أو اثنين: الجزء الأول يوافق','مثل: واحد وعشرون، اثنان وثلاثون')+
+TB(['مع المذكر','مع المؤنث'],[['جاء {b:واحدٌ} وأربعون {g:رجلاً}','جاءت {b:إحدى} وأربعون {g:امرأةً}'],['حضر {b:اثنان} وثلاثون {g:طالباً}','حضرت {b:اثنتان} وثلاثون {g:طالبةً}'],['قرأتُ {b:اثنين} وخمسين {g:كتاباً}','قرأتُ {b:اثنتين} وخمسين {g:قصةً}']])+
+S('🔴','إذا كان الآحاد من ثلاثة إلى تسعة: الجزء الأول يخالف','مثل: ثلاثة وعشرون، تسعة وتسعون')+
+TB(['مع المذكر','مع المؤنث'],[['حضر {b:أربعةٌ} وثلاثون {g:طالباً}','حضرت {b:ستٌّ} وخمسون {g:طالبةً}'],['قرأتُ {b:تسعةً} وثلاثين {g:كتاباً}','قرأتُ {b:سبعاً} وأربعين {g:قصةً}'],['أمسكتُ {b:بثلاثةٍ} وستين {g:خطاباً}','أمسكتُ {b:بتسعٍ} وسبعين {g:رسالةً}']])+
+S('🎨','إعراب الجزأين')+
+UL(['(واحد) والأعداد من ثلاثة إلى تسعة: بالعلامات الأصلية (الضمة والفتحة والكسرة).','(اثنان) و(اثنتان): إعراب المثنى.','الجزء الثاني: إعراب جمع المذكر السالم (ون / ين).'])+
+WARN('الجزآن لهما الموقع نفسه','(خمسةٌ وثلاثون) رفع، و(خمسةً وثلاثين) نصب. لا يصح (خمسةٌ وثلاثين).')},
+{id:'n100',t:'مئة وألف ومليون ومليار',p:'58',qs:['1-34','2-33'],body:
+RULE('القاعدة','{b:صيغة العدد ثابتة} + {g:المعدود مفرد مجرور}')+
+UL(['صيغة واحدة لا تتغير تذكيراً وتأنيثاً.','يُراعى الموقع الإعرابي للعدد رفعاً ونصباً وجراً.','المعدود <b>مفرد مجرور</b>.'])+
+EX(['جاء {b:مئةُ} {g:رجلٍ}','رأيتُ {b:مئةَ} {g:امرأةٍ}','لديه {b:ألفُ} {g:كتابٍ}','قرأتُ {b:ألفَ} {g:معاملةٍ}','تصدّقَ {b:بمليونِ} {g:دينارٍ}','هناك {b:مليارُ} {g:مسلمٍ}'])+
+WARN('مقارنة في آية واحدة','﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾: معدود (ألف) مجرور {g:سنةٍ}، ومعدود (خمسين) منصوب {g:عاماً}.')},
+{id:'bidaa',t:'بِضع وبضعة، وتقديم المعدود، وقراءة العدد',p:'59',qs:['1-35','2-34','2-35'],body:
+S('🧮','بِضع وبضعة')+
+KEYB('القاعدة','تُعامل (بضع) كأحد الأعداد <b>من ثلاثة إلى تسعة</b> في التذكير والتأنيث وفي الموقع الإعرابي، أي <b>تخالف المعدود</b>.')+
+TB(['التركيب','مع المذكر','مع المؤنث'],[['مفردة','حضر {b:بضعةُ} {g:رجالٍ}','مررتُ {b:ببضعِ} {g:نساءٍ}'],['مع عشر','جاء {b:بضعةَ عشرَ} {g:رجلاً}','حللتُ {b:بضعَ عشرةَ} {g:مسألةً}'],['مع العقود','أقبل {b:بضعةٌ وثلاثون} {g:رجلاً}','الإيمانُ {b:بضعٌ وسبعون} {g:شعبةً}']])+
+S('🔀','تقديم المعدود على العدد')+'<p>يجوز تقديم المعدود على العدد:</p>'+
+TB(['الأصل','بعد التقديم'],[['جاء ثلاثةُ رجالٍ','جاء رجالٌ ثلاثةٌ، جاء الرجالُ الثلاثةُ'],['في ثلاثِ سنواتٍ','في سنواتٍ ثلاثٍ، في السنواتِ الثلاثِ']])+
+'<p>ومن أشهر ما ورد منه: الأسماء الخمسة، والأفعال الخمسة، والوصايا العشر.</p>'+
+S('📖','قراءة الأعداد الكبيرة')+'<p>تُقرأ الأعداد الكبيرة بطريقتين: من اليسار إلى اليمين، أو من اليمين إلى اليسار.</p>'},
+{id:'nsum',t:'خلاصة قواعد العدد',p:'60 – 61',qs:['x-nsum-1','x-nsum-2','x-nsum-3','x-nsum-4','x-nsum-5','x-nsum-6'],body:
+KEYB('جدول الألوان','كل لون يمثل قاعدة واحدة.')+
+'<div class="ng" id="ng"></div><div class="lg">'+[['#e2e8f0','<b>واحد واثنان</b>: يوافق المعدود، والمعدود يتقدم على العدد'],['#fecaca','<b>من ثلاثة إلى عشرة</b>: يخالف، والمعدود جمع مجرور'],['#fed7aa','<b>أحد عشر واثنا عشر</b>: يوافق بجزأيه'],['#ddd6fe','<b>من ثلاثة عشر إلى تسعة عشر</b>: الأول يخالف والثاني يوافق'],['#bfdbfe','<b>ألفاظ العقود</b>: ثابتة، وتتغير إعرابياً'],['#bbf7d0','<b>واحد وعشرون واثنان وعشرون وأمثالهما</b>: الأول يوافق والثاني ثابت'],['#fbcfe8','<b>ثلاثة وعشرون إلى تسعة وعشرين وأمثالها</b>: الأول يخالف والثاني ثابت'],['#fde68a','<b>مئة وألف</b>: ثابتة، والمعدود مفرد مجرور']].map(x=>`<div style="--c:${x[0]}"><span>${x[1]}</span></div>`).join('')+'</div>'+
+S('📐','صيغة المعدود')+
+TB(['العدد','المعدود'],[['من ثلاثة إلى عشرة','جمع مجرور: ثلاثةُ {g:رجالٍ}'],['من أحد عشر إلى تسعة وتسعين','مفرد منصوب: عشرون {g:رجلاً}'],['مئة وألف ومليون ومليار','مفرد مجرور: مئةُ {g:رجلٍ}']])+
+S('📖','الأعداد في القرآن الكريم')+
+TB(['القاعدة','الشاهد'],[['واحد واثنان','﴿لَا تَتَّخِذُوا إِلَٰهَيْنِ اثْنَيْنِ إِنَّمَا هُوَ إِلَٰهٌ وَاحِدٌ﴾'],['من ثلاثة إلى عشرة','﴿سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ﴾، ﴿فِي سِتَّةِ أَيَّامٍ﴾، ﴿تِسْعَ آيَاتٍ بَيِّنَاتٍ﴾'],['أحد عشر واثنا عشر','﴿أَحَدَ عَشَرَ كَوْكَبًا﴾، ﴿اثْنَا عَشَرَ شَهْرًا﴾، ﴿اثْنَتَا عَشْرَةَ عَيْنًا﴾'],['المعطوفة','﴿تِسْعٌ وَتِسْعُونَ نَعْجَةً﴾'],['مئة وألف','﴿مِّائَةُ حَبَّةٍ﴾، ﴿أَلْفَ سَنَةٍ﴾']]),
+after(){document.getElementById('ng').innerHTML=Array.from({length:100},(_,i)=>{const n=i+1,u=n%10;
+ const c=n<3?'#e2e8f0':n<11?'#fecaca':n<13?'#fed7aa':n<20?'#ddd6fe':n===100?'#fde68a':u===0?'#bfdbfe':u<3?'#bbf7d0':'#fbcfe8';
+ return `<i style="--c:${c}">${ar(n)}</i>`}).join('')}}
+]},
+
+{icon:'✍️',title:'الهمزات',lessons:[
+{id:'wasl',t:'الهمزة في أول الكلمة: القطع والوصل',p:'62 – 65',qs:['1-36','1-37','2-36','2-37','2-38'],body:
+TILES(2,[['أ إ : همزة القطع','تُكتب وتُنطق عند البدء والوصل، وتكون مضمومة أو مفتوحة أو مكسورة.'],['ا : همزة الوصل','تُكتب ألفاً بلا همزة، وتُنطق عند بدء الكلام أو بعد الوقف فقط، ولا تُنطق عند الوصل.']])+
+TIP('اختبار الواو أو الفاء','أدخل (و) أو (فـ) على الكلمة: إذا ظهر صوت الهمزة فهي قطع (أعطى ← {r:وأعطى})، وإذا اختفى فهي وصل (استخرج ← {g:فاستخرج}).')+
+S('🔹','مع الحروف والضمائر')+'<p>كلها همزات <b>قطع</b>: أو، أم، إلى، أن، إن، أنا، أنت، أنتما. <b>ما عدا</b> (الـ) التعريف فهمزتها وصل.</p>'+
+S('🔹','مع الأسماء (غير المصادر)')+'<p>كلها همزات <b>قطع</b>: أب، أم، أخ، أسامة، إبراهيم، أحمد، أسبوع، إنسان. <b>ما عدا</b> عشرة أسماء همزتها وصل، منها:</p>'+
+EX(['{g:اسم}','{g:ابن}','{g:ابنة}','{g:اثنان}','{g:اثنتان}','{g:امرؤ}','{g:امرأة}'])+
+S('🔹','مع الأفعال ومصادرها')+
+KEYB('الفعل المضارع','همزاته كلها <b>قطع</b> مهما كان عدد حروفه: أكتبُ، أستغفرُ.')+
+TB(['نوع الفعل','الماضي','المصدر','الأمر'],[['الثلاثي','{r:قطع}: أَخَذَ، أَكَلَ','{r:قطع}: أَخْذٌ، أَكْلٌ','{g:وصل}: اكْتُبْ، اسْمَعْ'],['الرباعي','{r:قطع}: أَكْرَمَ، أَرْسَلَ','{r:قطع}: إِكْرَامٌ، إِرْسَالٌ','{r:قطع}: أَكْرِمْ، أَرْسِلْ'],['الخماسي','{g:وصل}: افْتَتَحَ، اتَّصَلَ','{g:وصل}: افْتِتَاحٌ، اتِّصَالٌ','{g:وصل}: افْتَتِحْ، اتَّصِلْ'],['السداسي','{g:وصل}: اسْتَحْسَنَ','{g:وصل}: اسْتِحْسَانٌ','{g:وصل}: اسْتَحْسِنْ']])+
+TIP('اختصار الجدول','الرباعي كله قطع. الخماسي والسداسي كلهما وصل. الثلاثي قطع إلا الأمر.')+
+WARN('أخطاء شائعة','هذه الكلمات همزتها وصل فلا تكتب تحتها همزة: اقتصاد، اجتماع، اجتهاد، احتفال، استقبال، استنتاج، استطلاع، استبيان، استثمار.')},
+{id:'wasat',t:'الهمزة المتوسطة: القاعدة العامة',p:'65 – 66',qs:['1-38','1-39','2-39','2-40'],body:
+KEYB('القاعدة الكبرى','ننظر إلى <b>حركة الهمزة</b> و<b>حركة الحرف الذي قبلها</b>، ثم نكتب الهمزة على ما يناسب <b>الأقوى</b> منهما.')+
+S('💪','ترتيب الحركات من الأقوى إلى الأضعف')+
+TB(['المرتبة','الحركة','يناسبها','أمثلة'],[['الأولى','الكسرة','{r:ئـ}','أسئلة، سُئِل، يَئِس، رِئة، ذِئب، بِئر'],['الثانية','الضمة','{r:ؤ}','رُؤوس، رَؤوف، مسؤول، تفاؤل، لُؤم، مُؤمن، مُؤلّف'],['الثالثة','الفتحة','{r:أ}','سَأَل، مسأَلة، فجأة، ثَأر، رَأس، مَأتم'],['الرابعة','السكون','{r:ء}','لا يغلب حركة أخرى']])+
+S('🧪','تطبيق خطوة بخطوة')+
+TB(['الكلمة','حركة الهمزة','حركة ما قبلها','الأقوى','النتيجة'],[['مُؤْمِن','سكون','ضمة','{b:الضمة}','على واو'],['سُئِلَ','كسرة','ضمة','{b:الكسرة}','على نبرة'],['سَأَلَ','فتحة','فتحة','{b:الفتحة}','على ألف'],['ذِئْب','سكون','كسرة','{b:الكسرة}','على نبرة'],['مَسْأَلة','فتحة','سكون','{b:الفتحة}','على ألف'],['رَأْس','سكون','فتحة','{b:الفتحة}','على ألف']])},
+{id:'wasat2',t:'الهمزة المتوسطة: الحالات الخاصة',p:'66',qs:['1-40','1-41'],body:
+KEYB('متى نستخدمها؟','عندما تكون الهمزة المتوسطة <b>مفتوحة</b> وبجوارها حرف علة.')+
+TB(['الحالة','الكتابة','أمثلة'],[['مفتوحة وقبلها <b>ألف ساكنة</b>','{r:على السطر}','قراءة، براءة، عباءة، كفاءة، تساءَل'],['مفتوحة وقبلها <b>واو ساكنة</b>','{r:على السطر}','مروءة، نبوءة، موبوءة، مقروءة'],['مفتوحة وقبلها <b>ياء ساكنة</b>','{r:على نبرة}','بيئة، مشيئة، خطيئة، رديئة، جريئة'],['مفتوحة وبعدها <b>ألف مد</b>','{r:تتحولان إلى مدة (آ)}','مآثر، مآسي، مآذن، قرآن، ظمآن']])+
+WARN('انتبه لحركة الهمزة','هذه القواعد للهمزة <b>المفتوحة</b> فقط. (تفاؤُل) قبلها ألف أيضاً، لكن الهمزة مضمومة، فنرجع إلى القاعدة العامة وتُكتب على واو.')},
+{id:'taraf',t:'الهمزة المتطرفة (آخر الكلمة)',p:'67',qs:['1-42','1-43','2-41','2-42','2-43','2-44'],body:
+KEYB('القاعدة','ننظر إلى حركة <b>الحرف الذي قبلها فقط</b>، ولا ننظر إلى حركة الهمزة نفسها.')+
+TREE('ما قبل الهمزة',[['مكسور','على نبرة {r:ئ}<br>شاطِئ، مبادِئ، دافِئ، يخطِئ'],['مضموم','على واو {r:ؤ}<br>لؤلُؤ، يجرُؤ، تكافُؤ، تنبُّؤ'],['مفتوح','على ألف {r:أ}<br>خطَأ، مبتدَأ، ملجَأ، يقرَأ'],['ساكن','على السطر {r:ء}<br>هدوْء، جزْء، شيْء، غذاْء']])+
+TB(['','المتوسطة','المتطرفة'],[['ننظر إلى','حركة الهمزة وما قبلها','حركة ما قبلها فقط'],['مثال','مُؤْمِن','شاطِئ']])+
+TIP('كلمة تجمع النوعين','(لُؤْلُؤ): الأولى متوسطة ساكنة بعد ضم، والأخيرة متطرفة قبلها ضم، وكلتاهما على واو.')},
+{id:'tanwin',t:'التنوين والتثنية بعد الهمزة المتطرفة',p:'67 – 68',qs:['1-44','1-45','2-45'],body:
+KEYB('متى؟','إذا كانت الهمزة المتطرفة <b>مفردة على السطر</b> (بعد ساكن) واتصل بها ألف تنوين النصب أو ألف التثنية.')+
+TB(['الحرف الذي قبل الهمزة','الكتابة','أمثلة'],[['<b>يمكن</b> وصله بما بعده (مثل الباء والياء)','{r:على نبرة}','عبْء ← عبئاً، عبئان<br>شيْء ← شيئاً، شيئان'],['<b>لا يمكن</b> وصله بما بعده (مثل الواو والزاي)','{r:تبقى على السطر}','ضوْء ← ضوءاً، ضوءان<br>جزْء ← جزءاً، جزءان'],['<b>ألف</b>','{r:تنوين على الهمزة بلا ألف بعدها}','دواء ← دواءً<br>جزاء ← جزاءً']])+
+WARN('الهمزة لا تقع بين ألفين','لا نكتب (دواءاً) ولا (جزاءاً)، بل: {g:دواءً} و{g:جزاءً}.')+
+TIP('ملاحظة على التثنية','يمكن استبدال الهمزة المفتوحة وألف التثنية بمدة: ضوءان ← ضوآن، جزءان ← جزآن.')+
+'<p>الحروف التي لا تتصل بما بعدها: ا، د، ذ، ر، ز، و.</p>'}
+]}
+];
+</script>
+
+<script>
+/* ===== الأنشطة: نشاط لكل درس، وكل نشاط جولة أو أكثر =====
+   sort فرز: b الصناديق، i [الكلمة، رقم الصندوق]      match توصيل / mem ذاكرة: p أزواج
+   build ترتيب: w الكلمات بترتيبها الصحيح              lock قفل: d أقراص، أول خيار في كل قرص هو الصحيح
+   pop بالونات: q سؤال، o خيارات أولها الصحيح، f الناتج   hunt صيد: w [الكلمة، ١ إذا كانت هدفاً] */
+const GM={
+kalima:[{k:'sort',t:'ضع كل كلمة في صندوقها: اسم أم فعل أم حرف؟',b:['اسم','فعل','حرف'],i:[['مكة',0],['يكتبُ',1],['هل',2],['شجرة',0],['اقرأْ',1],['إلى',2],['ذهبَ',1],['لن',2],['هذا',0]]},
+ {k:'sort',t:'والآن: معرفة أم نكرة؟',b:['معرفة','نكرة'],i:[['الكتاب',0],['مدينة',1],['نحن',0],['طالب',1],['الذي',0],['سالم',0],['شارع',1],['كتابُ الطالبِ',0]]}],
+ismiya:[{k:'sort',t:'ما نوع الخبر في كل جملة؟',b:['اسم ظاهر','جملة فعلية','جملة اسمية','شبه جملة'],i:[['الطائرُ جميلٌ',0],['الطائرُ يحلّقُ عالياً',1],['الطائرُ منظرُهُ جميلٌ',2],['الطائرُ في العشِّ',3],['السيارةُ تحتَ المظلةِ',3],['الولدُ يأكلُ',1],['الكرسيُّ لونُهُ أسودُ',2],['أنتَ طالبٌ',0]]}],
+taqdim:[{k:'build',t:'رتّب الجملة بحيث يتقدم الخبر على المبتدأ النكرة',w:['في','بيتِنا','ضيفٌ']},{k:'build',t:'رتّب الجملة بحيث يتقدم الخبر',w:['على','الجدارِ','عصفورٌ']},{k:'build',t:'رتّب الجملة بحيث يتقدم الخبر',w:['أمامَ','البحرِ','سائحٌ']},{k:'build',t:'رتّب الآية الكريمة',w:['وَفَوْقَ','كُلِّ','ذِي','عِلْمٍ','عَلِيمٌ']}],
+inna:[{k:'lock',t:'اضبط الأقراص لتصح الجملة بعد الحرف الناسخ',pre:'إنَّ',d:[['الطالبَ','الطالبُ','الطالبِ'],['مجتهدٌ','مجتهداً','مجتهدٍ']]},{k:'lock',t:'افتح القفل الثاني',pre:'ليتَ',d:[['الجامعةَ','الجامعةُ','الجامعةِ'],['قريبةٌ','قريبةً','قريبةٍ']]},{k:'lock',t:'افتح القفل الأخير',pre:'كأنَّ',d:[['المقاتلَ','المقاتلُ','المقاتلِ'],['أسدٌ','أسداً','أسدٍ']]}],
+kana:[{k:'sort',t:'من أي عائلة هذه الأدوات؟',b:['أخوات كان','أخوات إنّ'],i:[['ليس',0],['لعلّ',1],['أصبح',0],['كأنّ',1],['ما دام',0],['ليت',1],['بات',0],['لكنّ',1],['ظلّ',0],['ما زال',0]]},{k:'lock',t:'اضبط الجملة بعد الفعل الناسخ',pre:'كانَ',d:[['البردُ','البردَ','البردِ'],['شديداً','شديدٌ','شديدٍ']]}],
+lazim:[{k:'sort',t:'كم مفعولاً به يأخذ الفعل؟',b:['لازم: بلا مفعول','متعدٍّ إلى مفعول','متعدٍّ إلى مفعولين'],i:[['نامَ خالدٌ',0],['كتبَ الموظفُ تقريراً',1],['منحَ المديرُ الموظفَ جائزةً',2],['سافرَ المعلمُ',0],['أكلَ أحمدُ تفاحةً',1],['سقى جعفرٌ المسافرَ ماءً',2],['ماتَ المريضُ',0],['علَّمَ الأستاذُ الطالبَ درساً',2],['ركلَ اللاعبُ الكرةَ',1]]}],
+illa:[{k:'hunt',t:'اصطد كل فعل معتل الآخر',w:[['يخشى',1],['يلعبُ',0],['يدعو',1],['يقومُ',0],['يجري',1],['يركضُ',0],['يسعى',1],['يبيعُ',0],['يرمي',1],['ينامُ',0],['يتقي',1],['يفهمُ',0]]}],
+mudari:[{k:'sort',t:'ما إعراب الفعل المضارع الملوّن؟',b:['مرفوع','منصوب','مجزوم'],i:[['{b:يذهبُ} الطالبُ',0],['لن {b:يذهبَ} محمدٌ',1],['لم {b:يرسبْ} أحمدُ',2],['خرجَ كي {b:يتجولَ}',1],['مَن يجتهدْ {b:ينجحْ}',2],['عليٌّ {b:يشربُ} ماءً',0],['ذاكرْ {b:تنجحْ}',2],['قرّرَ أن {b:يرجعَ}',1]]}],
+jazm:[{k:'mem',t:'لعبة الذاكرة: اجمع كل فعل مع صورته بعد الجزم',p:[['يخشى','لم يخشَ'],['يدعو','لم يدعُ'],['يرمي','لم يرمِ'],['يقومُ','لم يقمْ'],['يبيعُ','لم يبعْ'],['يلعبونَ','لم يلعبوا']]}],
+fail:[{k:'match',t:'صِل كل جملة بنوع الفاعل فيها',p:[['فازَ العاملُ','اسم ظاهر'],['جلستُ عند البابِ','ضمير متصل'],['ما جاءَ إلا هو','ضمير منفصل'],['كتبَ الدرسَ','ضمير مستتر'],['ذهبَ هؤلاءِ','اسم إشارة'],['جاءَ الذي تأخرَ','اسم موصول']]}],
+naib:[{k:'lock',t:'حوّل إلى المبني للمجهول: كَسَرَ الولدُ الزجاجَ',d:[['كُسِرَ','كَسَرَ','يُكْسَرُ'],['الزجاجُ','الزجاجَ','الزجاجِ']]},{k:'lock',t:'حوّل إلى المبني للمجهول: يَشْرَبُ الطفلُ الحليبَ',d:[['يُشْرَبُ','يَشْرَبُ','شُرِبَ'],['الحليبُ','الحليبَ','الحليبِ']]},{k:'lock',t:'حوّل إلى المبني للمجهول: كافأَ المسؤولُ الفائزينَ',d:[['كُوفِئَ','كافأَ','يُكافَأُ'],['الفائزونَ','الفائزينَ']]}],
+mafail:[{k:'sort',t:'ما نوع المفعول الملوّن؟',b:['مفعول به','مفعول مطلق','مفعول لأجله','مفعول فيه'],i:[['استقبلَ المديرُ {g:الضيفَ}',0],['حذرتُهُ {g:تحذيراً}',1],['سافرتُ {g:طلباً} للراحة',2],['أراكَ {g:غداً}',3],['ذاكرتُ {g:رغبةً} في النجاح',2],['نمتُ {g:نوماً} عميقاً',1],['وقفتُ {g:أمامَ} المدير',3],['أكلَ أحمدُ {g:تفاحةً}',0]]}],
+mabni:[{k:'hunt',t:'اصطد كل كلمة مبنية',w:[['هؤلاءِ',1],['الطالب',0],['الذي',1],['مدينة',0],['نحنُ',1],['كتبَ',1],['المعلم',0],['في',1],['كتاب',0],['اكتبْ',1],['شارع',0],['متى',1]]}],
+asliya:[{k:'match',t:'صِل كل نوع إعراب بعلامته الأصلية',p:[['الرفع','الضمة'],['النصب','الفتحة'],['الجر','الكسرة'],['الجزم','السكون']]},{k:'sort',t:'على ماذا يدخل كل نوع؟',b:['الأسماء فقط','الأفعال فقط','الأسماء والأفعال'],i:[['الجر',0],['الجزم',1],['الرفع',2],['النصب',2]]}],
+muthanna:[{k:'lock',t:'اضبط المثنى بعد (إنّ)',pre:'إنَّ',d:[['اللاعبَينِ','اللاعبانِ'],['ماهرانِ','ماهرَينِ']]},{k:'lock',t:'اضبط المثنى بعد (كان)',pre:'كانَ',d:[['اللاعبانِ','اللاعبَينِ'],['ماهرَينِ','ماهرانِ']]},{k:'lock',t:'أضف (طالبان) إلى (الكلية)',pre:'جاءَ',d:[['طالبا','طالبانِ','طالبَي'],['الكليةِ','الكليةُ','الكليةَ']]}],
+mudhakkar:[{k:'pop',t:'فرقع البالون الصحيح',q:'حضرَ ......',o:['الموظفونَ','الموظفينَ'],f:'حضرَ الموظفونَ'},{k:'pop',t:'فرقع البالون الصحيح',q:'خاطبتُ ......',o:['الموظفينَ','الموظفونَ'],f:'خاطبتُ الموظفينَ'},{k:'pop',t:'انتبه للإضافة',q:'فازَ ...... الكرةِ',o:['لاعبو','لاعبونَ','لاعبي'],f:'فازَ لاعبو الكرةِ'},{k:'pop',t:'انتبه للإضافة',q:'أكرمتُ ...... الكليةِ',o:['مدرّبي','مدرّبينَ','مدرّبو'],f:'أكرمتُ مدرّبي الكليةِ'},{k:'pop',t:'ملحق بجمع المذكر السالم',q:'رأيتُ ...... طالباً',o:['ثلاثينَ','ثلاثونَ'],f:'رأيتُ ثلاثينَ طالباً'}],
+muannath:[{k:'sort',t:'جمع مؤنث سالم أم جمع تكسير؟ تذكّر التاء الأصلية',b:['جمع مؤنث سالم','جمع تكسير'],i:[['طالبات',0],['أبيات',1],['معلمات',0],['أصوات',1],['جامعات',0],['أوقات',1],['سيارات',0],['أموات',1]]},{k:'pop',t:'اختر الضبط الصحيح',q:'رأيتُ الطلابَ و......',o:['الطالباتِ','الطالباتَ','الطالباتُ'],f:'رأيتُ الطلابَ والطالباتِ'}],
+asma5:[{k:'pop',t:'فرقع البالون الصحيح',q:'جاءَ ......',o:['أبوكَ','أباكَ','أبيكَ'],f:'جاءَ أبوكَ'},{k:'pop',t:'فرقع البالون الصحيح',q:'رأيتُ ......',o:['أخاكَ','أخوكَ','أخيكَ'],f:'رأيتُ أخاكَ'},{k:'pop',t:'فرقع البالون الصحيح',q:'تكلمتُ مع ......',o:['أبيكَ','أبوكَ','أباكَ'],f:'تكلمتُ مع أبيكَ'},{k:'pop',t:'فرقع البالون الصحيح',q:'محمدٌ ...... خلقٍ',o:['ذو','ذا','ذي'],f:'محمدٌ ذو خلقٍ'},{k:'pop',t:'فرقع البالون الصحيح',q:'أحترمُ الطالبَ ...... الموهبةِ',o:['ذا','ذو','ذي'],f:'أحترمُ الطالبَ ذا الموهبةِ'}],
+afal5:[{k:'hunt',t:'اصطد الأفعال الخمسة، واحذر نون النسوة',w:[['يدرسونَ',1],['يكتبْنَ',0],['تلعبانِ',1],['أكتبُ',0],['ترسمينَ',1],['لم يفهموا',1],['نذهبُ',0],['لن ترسبي',1],['تفعلْنَ',0],['يقرأُ',0],['يجتهدانِ',1],['يذهبْنَ',0]]}],
+mutal:[{k:'mem',t:'لعبة الذاكرة: اجمع كل مضارع مع فعل الأمر منه',p:[['يسعى','اسعَ'],['يدعو','ادعُ'],['يتقي','اتقِ'],['يخشى','اخشَ'],['يرمي','ارمِ'],['يقضي','اقضِ']]}],
+khulasa:[{k:'sort',t:'ضع كل حالة عند علامتها',b:['الألف','الواو','الياء','الكسرة','حذف النون'],i:[['رفع المثنى',0],['رفع جمع المذكر السالم',1],['نصب المثنى',2],['نصب جمع المؤنث السالم',3],['نصب الأسماء الخمسة',0],['رفع الأسماء الخمسة',1],['جر الأسماء الخمسة',2],['نصب الأفعال الخمسة',4],['جزم الأفعال الخمسة',4]]}],
+n1:[{k:'build',t:'رتّب الجملة: تذكّر أيهما يأتي أولاً، العدد أم المعدود؟',w:['جاءت','امرأةٌ','واحدةٌ']},{k:'lock',t:'حوّل الرقم إلى كلمات: حضرَ (2 طالب)',pre:'حضرَ',d:[['طالبانِ','طالبَينِ'],['اثنانِ','اثنتانِ','اثنَينِ']]},{k:'lock',t:'حوّل الرقم إلى كلمات: كتبتُ (2 رسالة)',pre:'كتبتُ',d:[['رسالتَينِ','رسالتانِ'],['اثنتَينِ','اثنَينِ','اثنتانِ']]}],
+n3:[{k:'pop',t:'فرقع البالون الصحيح',q:'جاءَ ...... رجالٍ',o:['ثلاثةُ','ثلاثُ'],f:'جاءَ ثلاثةُ رجالٍ'},{k:'pop',t:'فرقع البالون الصحيح',q:'اشتريتُ ...... مجلاتٍ',o:['سبعَ','سبعةَ'],f:'اشتريتُ سبعَ مجلاتٍ'},{k:'pop',t:'اختر المعدود الصحيح',q:'قرأتُ أربعةَ ......',o:['كتبٍ','كتاباً','كتابٍ'],f:'قرأتُ أربعةَ كتبٍ'},{k:'pop',t:'انظر إلى المفرد: ليلة',q:'صمتُ ...... ليالٍ',o:['ثمانيَ','ثمانيةَ'],f:'صمتُ ثمانيَ ليالٍ'},{k:'pop',t:'اختر المعدود الصحيح',q:'سلمتُ على تسعِ ......',o:['طالباتٍ','طلابٍ','طالبةً'],f:'سلمتُ على تسعِ طالباتٍ'}],
+n11:[{k:'lock',t:'افتح القفل: رأيتُ (11 كوكب)',pre:'رأيتُ',d:[['أحدَ','إحدى'],['عشرَ','عشرةَ'],['كوكباً','كوكبٍ','كواكبَ']]},{k:'lock',t:'افتح القفل: انفجرت (12 عين)',pre:'انفجرت',d:[['اثنتا','اثنا','اثنتي'],['عشرةَ','عشرَ'],['عيناً','عينٍ','عيونٍ']]},{k:'lock',t:'افتح القفل: قرأتُ (12 كتاب)',pre:'قرأتُ',d:[['اثني','اثنا','اثنتي'],['عشرَ','عشرةَ'],['كتاباً','كتابٍ','كتبٍ']]}],
+n13:[{k:'sort',t:'مع أي معدود يصح هذا العدد؟ وبعضه تركيب خاطئ',b:['مع المذكر','مع المؤنث','تركيب خاطئ'],i:[['ثلاثةَ عشرَ',0],['ثلاثَ عشرةَ',1],['ثلاثةَ عشرةَ',2],['خمسَ عشرَ',2],['خمسةَ عشرَ',0],['ستَّ عشرةَ',1],['تسعةَ عشرَ',0],['سبعَ عشرةَ',1],['سبعةَ عشرةَ',2]]}],
+n20:[{k:'pop',t:'فرقع البالون الصحيح',q:'أقبلَ ...... رجلاً',o:['عشرونَ','عشرينَ'],f:'أقبلَ عشرونَ رجلاً'},{k:'pop',t:'فرقع البالون الصحيح',q:'رأيتُ ...... امرأةً',o:['ثلاثينَ','ثلاثونَ'],f:'رأيتُ ثلاثينَ امرأةً'},{k:'pop',t:'اختر المعدود الصحيح',q:'ذهبتُ مع سبعينَ ......',o:['باحثاً','باحثٍ','باحثينَ'],f:'ذهبتُ مع سبعينَ باحثاً'},{k:'pop',t:'فرقع البالون الصحيح',q:'في الفصلِ ...... طالبةً',o:['أربعونَ','أربعينَ'],f:'في الفصلِ أربعونَ طالبةً'}],
+n21:[{k:'lock',t:'افتح القفل: في الصفِّ (41 طالب)',pre:'في الصفِّ',d:[['واحدٌ','إحدى','واحداً'],['وأربعونَ','وأربعينَ'],['طالباً','طالبٍ','طلابٍ']]},{k:'lock',t:'افتح القفل: في الطائرةِ (93 راكبة)',pre:'في الطائرةِ',d:[['ثلاثٌ','ثلاثةٌ'],['وتسعونَ','وتسعينَ'],['راكبةً','راكبةٍ','راكباتٍ']]},{k:'lock',t:'افتح القفل: اشتريتُ (35 كتاب)',pre:'اشتريتُ',d:[['خمسةً','خمساً','خمسةٌ'],['وثلاثينَ','وثلاثونَ'],['كتاباً','كتابٍ','كتبٍ']]}],
+n100:[{k:'sort',t:'ما صيغة المعدود الملوّن؟',b:['مفرد مجرور','مفرد منصوب','جمع مجرور'],i:[['مئةُ {g:رجلٍ}',0],['عشرونَ {g:رجلاً}',1],['ثلاثةُ {g:رجالٍ}',2],['ألفُ {g:كتابٍ}',0],['خمسونَ {g:عاماً}',1],['تسعُ {g:آياتٍ}',2],['مليونُ {g:دينارٍ}',0],['أحدَ عشرَ {g:كوكباً}',1],['عشرةُ {g:ضيوفٍ}',2]]}],
+bidaa:[{k:'pop',t:'فرقع البالون الصحيح',q:'حضرَ ...... رجالٍ',o:['بضعةُ','بضعُ'],f:'حضرَ بضعةُ رجالٍ'},{k:'pop',t:'فرقع البالون الصحيح',q:'رأيتُ ...... نساءٍ',o:['بضعَ','بضعةَ'],f:'رأيتُ بضعَ نساءٍ'},{k:'pop',t:'فرقع البالون الصحيح',q:'حللتُ ...... مسألةً',o:['بضعَ عشرةَ','بضعةَ عشرَ','بضعةَ عشرةَ'],f:'حللتُ بضعَ عشرةَ مسألةً'},{k:'pop',t:'تقدّم المعدود على العدد',q:'جاءَ الرجالُ ......',o:['الثلاثةُ','الثلاثُ'],f:'جاءَ الرجالُ الثلاثةُ'}],
+nsum:[{k:'sort',t:'ما علاقة العدد بمعدوده في التذكير والتأنيث؟',b:['يوافق','يخالف','ثابت'],i:[['1',0],['2',0],['5',1],['9',1],['20',2],['80',2],['100',2],['11',0],['7',1],['12',0],['1000',2]]}],
+wasl:[{k:'sort',t:'كُتبت الكلمات بلا همزات عمداً. ما نوع الهمزة في أولها؟',b:['همزة قطع (أ / إ)','همزة وصل (ا)'],i:[['اكرمَ',0],['استخرجَ',1],['اسم',1],['احمد',0],['اجتماع',1],['اكتبْ',1],['ارسال',0],['اخذَ',0],['ابن',1],['اقتصاد',1],['اسبوع',0]]}],
+wasat:[['مُـ(؟)ـمِن','ؤ','مُؤمِن'],['ذِ(؟)ـب','ئـ','ذِئب'],['سَـ(؟)ـلَ','أ','سَأَلَ'],['مسـ(؟)ـول','ؤ','مسؤول'],['رَ(؟)س','أ','رَأس'],['سُـ(؟)ـلَ','ئـ','سُئِلَ']].map(x=>({k:'pop',t:'الهمزة الضائعة: أي بالون يكمل الكلمة؟',q:x[0],o:[x[1],...['ؤ','ئـ','أ','ء'].filter(y=>y!==x[1])],f:x[2]})),
+wasat2:[{k:'sort',t:'كيف تُكتب الهمزة عندما نصل أجزاء الكلمة؟',b:['على السطر','على نبرة','مدّة (آ)'],i:[['قِرا + ءَ + ة',0],['بِيـ + ءَ + ة',1],['قُرْ + ءَ + ان',2],['مُرُو + ءَ + ة',0],['خَطيـ + ءَ + ة',1],['ظَمْـ + ءَ + ان',2],['كَفا + ءَ + ة',0],['مَشيـ + ءَ + ة',1],['نُبُو + ءَ + ة',0]]}],
+taraf:[{k:'sort',t:'أين تجلس الهمزة في آخر الكلمة؟ انظر إلى حركة ما قبلها',b:['ئ','ؤ','أ','ء'],i:[['شاطِـ + ء',0],['لؤلُـ + ء',1],['مبتدَ + ء',2],['شيْـ + ء',3],['دافِـ + ء',0],['تكافُـ + ء',1],['ملجَـ + ء',2],['غذا + ء',3],['جزْ + ء',3]]}],
+tanwin:[['عبْء + تنوين الفتح',['عبئاً','عبءاً','عبءً']],['ضوْء + تنوين الفتح',['ضوءاً','ضوئاً','ضوءً']],['دواء + تنوين الفتح',['دواءً','دواءاً','دوائاً']],['شيْء + ألف التثنية ونون',['شيئان','شيءان','شيأن']],['جزاء + تنوين الفتح',['جزاءً','جزاءاً','جزائاً']]].map(x=>({k:'pop',t:'فرقع البالون الصحيح',q:x[0],o:x[1],f:x[1][0]}))
+};
+const KN={sort:'🗃️ فرز',match:'🔗 توصيل',mem:'🃏 ذاكرة',build:'🧱 ترتيب',lock:'🔐 قفل',pop:'🎈 بالونات',hunt:'🎯 صيد'};
+</script>
+
+<script>
+/* ===== المحرّك ===== */
+const KEY='arab101_study_v1';
+let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const fresh=()=>({ans:{},rev:{ok:[],bad:[]},exam:{},games:{}});
+st=Object.assign(fresh(),st);delete st.done;
+if(st.run){st.exam[st.run.u]=st.run.rec;delete st.run}   /* اختبار انقطع بإغلاق المتصفح: تُرصد درجته */
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const LES=[];CH.forEach((c,ci)=>{c.num=ci+1;c.lessons.forEach((l,li)=>{l.ch=c;l.no=c.num+'.'+(li+1);LES.push(l)})});
+const md=s=>String(s).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>').replace(/\{([rgbo]):([^}]*)\}/g,'<span class="$1">$2</span>');
+const LET='أبجد',$=i=>document.getElementById(i),view=$('view');
+/* تحويل الأرقام إلى ٠١٢٣٤٥٦٧٨٩ في النص الظاهر فقط دون وسوم HTML */
+const ar=h=>String(h).replace(/(<[^>]*>)|\d/g,(m,t)=>t||'٠١٢٣٤٥٦٧٨٩'[m]);
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر'],ORDF=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
+/* ترتيب عشوائي جديد للخيارات مع كل فتح أو تحديث للملف. الإجابات المحفوظة مرتبطة بالخيار نفسه لا بمكانه */
+const MIX={};Object.keys(Q).forEach(k=>{const a=[0,1,2,3],n=Q[k].pin?3:4;for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}MIX[k]=a});
+/* نسبة التقدم (p) = المُجاب من كل الأسئلة، وتظهر لوناً خافتاً فقط بلا رقم
+   نسبة الإنجاز (a) = الإجابات الصحيحة من كل الأسئلة، وتظهر لوناً واضحاً مع قيمتها
+   العنصر الذي يحمل data-s يأخذ شريطه، والذي يحمل data-v يأخذ رقمه: all للكل، u1 للوحدة، id للدرس */
+const keysOf=s=>s==='all'?Object.keys(Q):/^u\d$/.test(s)?CH[s[1]-1].lessons.flatMap(l=>l.qs):LES.find(l=>l.id===s).qs;
+function stat(s){const q=keysOf(s),n=q.length||1,d=q.filter(k=>st.ans[k]!==undefined),r=d.filter(k=>st.ans[k]===Q[k].a).length;
+  return {p:d.length/n*100,a:r/n*100,r,n}}
+function paint(){
+  document.querySelectorAll('[data-s]').forEach(e=>{const x=stat(e.dataset.s);e.style.setProperty('--p',x.p+'%');e.style.setProperty('--a',x.a+'%');e.classList.toggle('full',x.a===100)});
+  document.querySelectorAll('[data-v]').forEach(e=>{e.textContent=ar(Math.round(stat(e.dataset.v).a)+'٪')});
+}
+const bar=k=>`<div class="pbar" data-s="${k}"></div>`,pct=k=>`<span class="pct" data-v="${k}"></span>`;
+const qn=n=>n===0?'بلا أسئلة':n===1?'سؤال واحد':n===2?'سؤالان':n+' أسئلة';
+
+function renderSide(cur){
+  $('side').innerHTML=ar(`<div class="brand"><button class="back${trail.length>1||cur!=='home'?'':' only'}" onclick="sideBack()">→ رجوع</button><b>اللغة العربية 1</b><small>جامعة الأعمال والتكنولوجيا</small><div style="font-size:14px;margin-top:4px;display:flex;justify-content:space-between"><span>نسبة الإنجاز</span>${pct('all')}</div>${bar('all')}</div>
+  <a class="navhome${cur==='home'?' act':''}" href="#home">🏠 الصفحة الرئيسية</a><div class="navt">التدريب</div>`+
+  [['review','🔁 مراجعة'],['exam','📝 ابدأ اختبار'],['games','🧩 نشاط']].map(x=>`<a class="navhome tr${cur===x[0]||x[0]==='exam'&&cur.startsWith('exam')||x[0]==='games'&&cur.startsWith('g-')?' act':''}" href="#${x[0]}">${x[1]}</a>`).join('')+'<div class="navt">المواضيع</div>'+
+  CH.map(c=>`<details class="chap"${c.lessons.some(l=>l.id===cur)?' open':''}><summary><span class="cn" data-s="u${c.num}">${c.num}</span><span class="ct"><b>${c.title}</b>${bar('u'+c.num)}</span><small>${pct('u'+c.num)}</small></summary>`+
+    c.lessons.map(l=>`<a class="les${cur===l.id?' act':''}" href="#${l.id}"><span class="dot" data-s="${l.id}"></span><span class="ln">${l.no}</span><span>${l.t}</span></a>`).join('')+'</details>').join(''));
+}
+function renderHome(){
+  return `<div class="hero"><h1 style="margin-bottom:0">اللغة العربية 1</h1><div class="uni">جامعة الأعمال والتكنولوجيا</div>
+  <p>موقع لمراجعة مقرر اللغة العربية قبل الاختبار النهائي. تجد فيه شرحاً مختصراً لـ${LES.length} درساً مرتبة حسب المنهج ومع كل درس أسئلته، ومراجعة لأسئلة البنك الـ${BANK.length}، واختباراً بدرجة لكل موضوع، ونشاطاً تفاعلياً لكل درس.</p>
+  <p class="ainote"><b>🤖 عن الإجابات:</b> بنك الأسئلة لا يحتوي على مفتاح حل، لذلك أجاب عن أسئلته نموذج ذكاء اصطناعي بعد اطلاعه على مقرر المادة. الإجابات ليست رسمية وقد يقع فيها خطأ، فإذا شككت في إجابة فارجع إلى المقرر أو اسأل أستاذ المادة.</p>
+  <div style="margin-top:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div><small style="display:block">نسبة الإنجاز</small><span class="big pct" data-v="all"></span></div><div class="pbar" data-s="all" style="flex:1;min-width:200px;height:16px"></div></div>
+  <small style="color:var(--mute)">الأخضر الواضح إجاباتك الصحيحة، والأخضر الخافت كل ما أجبت عنه.</small></div>`+
+  S('🏋️','التدريب')+`<div class="grid g3"><a class="tcard" href="#review"><b>🔁 مراجعة</b><small>أسئلة البنك بترتيب عشوائي حتى تتقنها كلها</small><span class="pct">أكملت ${st.rev.ok.length} من ${BANK.length}</span></a>
+  <a class="tcard" href="#exam"><b>📝 ابدأ اختبار</b><small>اختر موضوعاً وتُرصد درجتك</small><span class="pct">اختبرت ${Object.keys(st.exam).length} من ${CH.length}</span></a>
+  <a class="tcard" href="#games"><b>🧩 نشاط</b><small>ألعاب قصيرة تكشف لوحة مخفية</small><span class="pct">كشفت ${nGames()} من ${LES.length}</span></a></div>`+
+  S('📚','المواضيع','مرقّمة بترتيب المنهج')+'<div class="grid g2">'+
+  CH.map(c=>`<div class="chcard"><div class="top"><span class="cn" data-s="u${c.num}">${c.num}</span><div style="flex:1"><b>${c.icon} ${c.title}</b></div>${pct('u'+c.num)}</div>${bar('u'+c.num)}<div style="margin-top:8px">`+
+    c.lessons.map(l=>`<a class="row" href="#${l.id}"><span class="n">${l.no}</span><span class="tt">${l.t}</span><small>${qn(l.qs.length)}</small><span class="dot" data-s="${l.id}"></span></a>`).join('')+'</div></div>').join('')+'</div>'+
+  C('key','ℹ️','عن الأسئلة','الأسئلة المعلّمة بـ«سؤال إضافي» والأنشطة ليست من بنك الأسئلة، بل كتبها نموذج الذكاء الاصطناعي على قواعد الدروس.')+
+  `<div style="text-align:center;margin-top:24px"><button class="btn sm" onclick="resetAll()">↺ مسح كل شيء والبدء من جديد</button></div>`;
+}
+const verdict=(k,id)=>k===Q[id].a?'✔ إجابة صحيحة':'✘ الإجابة الصحيحة: '+LET[MIX[id].indexOf(Q[id].a)];
+function qHTML(id,i){
+  const q=Q[id],a=st.ans[id],[b,n]=id.split('-');
+  return `<div class="qq${a!==undefined?' answered':''}" id="q${id}"><div class="meta"><span class="tag">سؤال ${i+1}</span><span class="tag b${b}">${b==='x'?'سؤال إضافي':(b==='1'?'البنك الأول':'البنك الثاني (شواهد)')+': رقم '+n+(q.ed?' (معدّل)':'')}</span></div><div class="qtext">${q.q}</div><div class="opts">`+
+  MIX[id].map((k,i)=>`<button class="opt${a===undefined?'':k===q.a?' right':k===a?' wrong':''}" onclick="ans('${id}',${k})"><span class="L">${LET[i]}</span><span>${q.o[k]}</span></button>`).join('')+
+  `</div><div class="exp"><span class="vd ${a===q.a?'ok':'no'}">${a===undefined?'':verdict(a,id)}</span>${q.ex}</div></div>`;
+}
+let curQs=[];
+function ans(id,k){
+  if(st.ans[id]!==undefined)return;
+  const q=Q[id],el=$('q'+id);st.ans[id]=k;save();el.classList.add('answered');
+  el.querySelectorAll('.opt').forEach((b,i)=>{const j=MIX[id][i];if(j===q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+  const v=el.querySelector('.vd');v.className='vd '+(k===q.a?'ok':'no');v.textContent=verdict(k,id);score();paint();
+}
+function score(){const r=curQs.filter(k=>st.ans[k]===Q[k].a).length;
+  if($('sc'))$('sc').textContent=ar(`الإجابات الصحيحة: ${r} من ${curQs.length}`)}
+function resetQ(){curQs.forEach(k=>delete st.ans[k]);save();route()}
+const quiz=qs=>`<div class="qzh"><span class="score" id="sc"></span><button class="btn sm" onclick="resetQ()">↺ أعد الأسئلة</button></div>`+qs.map(qHTML).join('');
+function renderLesson(l){
+  const i=LES.indexOf(l),pv=LES[i-1],nx=LES[i+1];
+  return `<div class="crumb"><a href="#home">🏠 الرئيسية</a> ‹ الوحدة ${ORDF[l.ch.num-1]}: ${l.ch.title}</div>
+  <div class="lhead"><div class="num">الوحدة ${ORDF[l.ch.num-1]} · الدرس ${ORD[l.ch.lessons.indexOf(l)]}</div><h1>${l.t}</h1><div class="ar">صفحات المنهج: ${l.p}</div><div class="pl"><span>نسبة الإنجاز</span>${bar(l.id)}${pct(l.id)}</div></div>`+l.body+
+  S('🎯','أسئلة على هذا الدرس')+(l.qs.length?quiz(l.qs):C('tip','📭','لا توجد أسئلة مباشرة','لم يرد في بنك الأسئلة سؤال مخصص لهذا الدرس.'))+
+  `<div class="donebar"><div>${pv?`<a class="btn nav" href="#${pv.id}">→ السابق</a>`:''}</div><a class="btn nav" href="#g-${l.id}">🧩 نشاط الدرس</a><div><a class="btn nav" href="#${nx?nx.id:'home'}">${nx?'التالي ←':'الرئيسية'}</a></div></div>`;
+}
+/* ===== قائمة التدريب: مراجعة، اختبار، نشاط ===== */
+const BANK=Object.keys(Q).filter(k=>k[0]!=='x');
+const unitQs=u=>CH[u-1].lessons.flatMap(l=>l.qs).filter(k=>k[0]!=='x');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mixOf=id=>Q[id].pin?[...shuf([0,1,2]),3]:shuf([0,1,2,3]);
+const put=(el,h)=>{el.innerHTML=ar(md(h))};
+const simpleBar=(p,h)=>`<div class="pbar" style="--a:${p}%;height:${h||12}px"></div>`;
+let tick;                                   /* مؤقت الانتقال للسؤال التالي */
+const later=(f,ms)=>{clearTimeout(tick);tick=setTimeout(f,ms)};
+const src=id=>{const [b,n]=id.split('-');return (b==='1'?'البنك الأول':'البنك الثاني (شواهد)')+': رقم '+n+(Q[id].ed?' (معدّل)':'')};
+
+/* ---------- المراجعة ---------- */
+let lastRev;
+function renderReview(){
+  const left=BANK.filter(k=>!st.rev.ok.includes(k)),ok=BANK.length-left.length,bad=left.filter(k=>st.rev.bad.includes(k)).length;
+  const head=`<div class="lhead"><div class="num">التدريب</div><h1>🔁 مراجعة</h1><div class="ar">السؤال الذي تخطئ فيه يعود إليك لاحقاً حتى تجيب عنه إجابة صحيحة.</div>
+   <div class="pl"><b>أكملت ${ok} من ${BANK.length} سؤالاً</b>${simpleBar(ok/BANK.length*100)}</div>${bad?`<div class="ar">أسئلة أخطأت فيها وستعود إليك: ${bad}</div>`:''}</div>`;
+  const reset=`<button class="btn sm" onclick="revReset()">↺ ابدأ المراجعة من جديد</button>`;
+  if(!left.length)return head+`<div class="fin"><div class="em">🎉</div><h2>أكملت كل أسئلة البنك</h2><p>أجبت عن ${BANK.length} سؤالاً إجابة صحيحة.</p>${reset}</div>`;
+  const pool=left.length>1?left.filter(k=>k!==lastRev):left,id=pool[Math.floor(Math.random()*pool.length)],q=Q[id];lastRev=id;
+  return head+`<div class="qq" id="tq"><div class="meta"><span class="tag b${id[0]}">${src(id)}</span>${st.rev.bad.includes(id)?'<span class="tag again">سؤال معاد</span>':''}</div><div class="qtext">${q.q}</div><div class="opts">`+
+   mixOf(id).map((k,i)=>`<button class="opt" data-k="${k}" onclick="revAns('${id}',${k})"><span class="L">${LET[i]}</span><span>${q.o[k]}</span></button>`).join('')+`</div></div><div style="text-align:center">${reset}</div>`;
+}
+function mark(k,a){$('tq').classList.add('answered');$('tq').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===a)b.classList.add('right');else if(+b.dataset.k===k)b.classList.add('wrong')})}
+function revAns(id,k){
+  const a=Q[id].a,ok=k===a;mark(k,a);
+  if(ok){st.rev.ok.push(id);st.rev.bad=st.rev.bad.filter(x=>x!==id)}else if(!st.rev.bad.includes(id))st.rev.bad.push(id);
+  save();later(draw,ok?600:1900);
+}
+function askSure(t,f){const d=$('ask');$('askt').textContent=t;$('askgo').onclick=()=>{d.close();f()};if(!d.open)d.showModal()}
+function resetAll(){askSure('سيُمسح كل شيء: إجابات الدروس والمراجعة ودرجات الاختبارات والأنشطة. هل تريد المتابعة؟',()=>{st=fresh();save();route()})}
+function revReset(){const f=()=>{clearTimeout(tick);st.rev={ok:[],bad:[]};save();draw()};if(!st.rev.ok.length&&!st.rev.bad.length)f();else askSure('هل تريد بدء المراجعة من الصفر؟',f)}
+
+/* ---------- الاختبار ---------- */
+let XM=null;                                /* الاختبار الجاري */
+const xRec=()=>({r:XM.r,n:XM.qs.length,d:XM.d,w:XM.w,t:Date.now()});
+const xKeep=()=>{st.run={u:XM.u,rec:xRec()};save()};
+function xStart(u){XM={u,qs:shuf(unitQs(u)),i:0,r:0,d:0,w:[],sel:null};xKeep()}
+function xStop(){if(!XM)return;st.exam[XM.u]=xRec();delete st.run;XM=null;save()}
+function xRetry(u){xStart(u);draw();window.scrollTo(0,0)}
+function xPick(k){if(!XM||XM.lock)return;XM.sel=k;$('tq').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));$('chk').disabled=false}
+function xCheck(){
+  if(!XM||XM.sel===null||XM.lock)return;
+  const id=XM.qs[XM.i],k=XM.sel,a=Q[id].a;XM.lock=1;$('chk').disabled=true;mark(k,a);
+  XM.d++;if(k===a)XM.r++;else XM.w.push([id,k]);xKeep();
+  $('xm').textContent=k===a?'✔ إجابة صحيحة':'✘ إجابة خاطئة';$('xm').className=k===a?'g':'r';
+  later(()=>{XM.i++;XM.sel=null;XM.lock=0;if(XM.i>=XM.qs.length)xStop();draw();window.scrollTo(0,0)},k===a?800:1900);
+}
+const grade=e=>`${e.r} من ${e.n}`;
+function renderExamHome(){
+  return `<div class="lhead"><div class="num">التدريب</div><h1>📝 ابدأ اختبار</h1><div class="ar">اختر الموضوع. الأسئلة من بنك الأسئلة فقط، والسؤال الخاطئ يُحسب خطأ ولا يعود.</div></div><div class="grid g2">`+
+  CH.map(c=>{const e=st.exam[c.num];return `<a class="chcard pick" href="#exam-u${c.num}"><div class="top"><span class="cn">${c.num}</span><div style="flex:1"><b>${c.icon} ${c.title}</b><small style="display:block;color:var(--mute)">${unitQs(c.num).length} سؤالاً</small></div><span class="${e?'pct':''}">${e?'درجتك: '+grade(e):'لم يُختبر بعد'}</span></div></a>`}).join('')+'</div>'+
+  C('warn','⚠️','قبل أن تبدأ','يبدأ الاختبار فور اختيار الموضوع. إذا غادرته قبل نهايته تُرصد درجتك الحالية، والأسئلة التي لم تجب عنها تُحسب خطأ.');
+}
+function qStatic([id,k]){const q=Q[id];return `<div class="qq answered"><div class="meta"><span class="tag b${id[0]}">${src(id)}</span></div><div class="qtext">${q.q}</div><div class="opts">`+[k,q.a].map(j=>`<div class="opt ${j===q.a?'right':'wrong'}"><span class="L">${j===q.a?'✔':'✘'}</span><span>${q.o[j]}</span></div>`).join('')+`</div><div class="exp">${q.ex}</div></div>`}
+function renderExam(u){
+  const c=CH[u-1];if(!XM&&!st.exam[u])xStart(u);
+  if(XM){const id=XM.qs[XM.i],q=Q[id],n=XM.qs.length;
+    return `<div class="lhead"><div class="num">اختبار</div><h1>${c.icon} ${c.title}</h1><div class="pl"><b>السؤال ${XM.i+1} من ${n}</b>${simpleBar(XM.i/n*100)}</div></div>
+    <div class="qq" id="tq"><div class="meta"><span class="tag b${id[0]}">${src(id)}</span></div><div class="qtext">${q.q}</div><div class="opts">`+
+    mixOf(id).map((k,i)=>`<button class="opt" data-k="${k}" onclick="xPick(${k})"><span class="L">${LET[i]}</span><span>${q.o[k]}</span></button>`).join('')+
+    `</div><div class="chkbar"><button class="btn go" id="chk" disabled onclick="xCheck()">تحقق</button><b id="xm" role="status"></b></div></div>`}
+  const e=st.exam[u],p=Math.round(e.r/e.n*100),un=e.n-e.d;
+  return `<div class="lhead"><div class="num">نتيجة الاختبار</div><h1>${c.icon} ${c.title}</h1></div><div class="fin"><div class="em">${p>=90?'🏆':p>=60?'👏':'💪'}</div><h2>درجتك: ${grade(e)}</h2>${simpleBar(p,14)}<p><b class="pct">${p}٪</b></p>${un?`<p>أسئلة لم تجب عنها وحُسبت خطأ: ${un}</p>`:''}<button class="btn go" onclick="xRetry(${u})">↺ أعد الاختبار</button> <a class="btn nav" href="#exam">كل الاختبارات</a></div>`+
+  (e.w.length?S('📌','الأسئلة التي أخطأت فيها')+e.w.map(qStatic).join(''):'');
+}
+/* تحذير المغادرة أثناء الاختبار */
+function askLeave(target){
+  closeNav();
+  const d=$('leave');put($('lvt'),`إذا غادرت الآن ستُرصد درجتك الحالية: <b>${XM.r} من ${XM.qs.length}</b>.`);
+  $('lvgo').onclick=()=>{d.close();clearTimeout(tick);xStop();if(location.hash==='#'+target)route();else location.hash=target};
+  if(!d.open)d.showModal();
+}
+addEventListener('beforeunload',e=>{if(XM){e.preventDefault();e.returnValue=''}});
+addEventListener('pagehide',()=>xStop());
+addEventListener('pageshow',e=>{if(e.persisted)route()});
+
+/* ---------- سهم الرجوع ---------- */
+const trail=[];
+/* القائمة الجانبية المفتوحة فوق الصفحة (الشاشات الصغيرة): الرجوع أو الضغط خارجها يغلقها فقط */
+const navOpen=()=>document.body.classList.contains('nav')&&matchMedia('(max-width:900px)').matches,closeNav=()=>document.body.classList.remove('nav');
+function sideBack(){if(navOpen())closeNav();else goBack()}
+document.addEventListener('click',e=>{if(navOpen()&&!e.target.closest('#side,#topbar,dialog')){e.preventDefault();e.stopImmediatePropagation();closeNav()}},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(XM&&a){e.preventDefault();askLeave(a.getAttribute('href').slice(1))}},true);
+function goBack(){const t=trail[trail.length-2]||'home';if(XM)askLeave(t);else location.hash=t}
+
+/* ---------- الأنشطة ---------- */
+const PW=7,PH=5;
+function piecePath(i){
+  const r=Math.floor(i/PW),g=PW-1-i%PW,x=g*100,y=r*100,H=(r,g)=>(r*3+g*5+(r*g))%2?1:-1,V=(r,g)=>(r+g*3+(r*g>>1))%2?1:-1;
+  const e=(ax,ay,bx,by,s)=>{if(!s)return `L${bx} ${by}`;const dx=bx-ax,dy=by-ay,P=(t,h)=>`${(ax+dx*t+dy*h*s).toFixed(1)} ${(ay+dy*t-dx*h*s).toFixed(1)}`;
+    return `C${P(.25,0)} ${P(.45,-.02)} ${P(.4,.09)}C${P(.34,.23)} ${P(.66,.23)} ${P(.6,.09)}C${P(.55,-.02)} ${P(.75,0)} ${P(1,0)}`};
+  return `M${x} ${y}`+e(x,y,x+100,y,r?-H(r-1,g):0)+e(x+100,y,x+100,y+100,g<PW-1?V(r,g):0)+e(x+100,y+100,x,y+100,r<PH-1?H(r,g):0)+e(x,y+100,x,y,g?-V(r,g-1):0)+'Z';
+}
+const PIC=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset=".55" stop-color="#c2410c"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+<rect width="700" height="500" fill="url(#sky)"/>${[[60,50],[130,110],[210,40],[330,70],[480,45],[600,120],[650,40],[400,120],[270,130]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#fff"/>`).join('')}
+<path d="M585 60a38 38 0 1 0 26 62a31 31 0 1 1-26-62z" fill="#fef3c7"/><circle cx="350" cy="345" r="62" fill="#fde68a"/>
+<path d="M0 390Q170 300 350 385T700 350V500H0Z" fill="#9a3412"/><path d="M0 440Q200 370 420 440T700 420V500H0Z" fill="#7c2d12"/>
+<path d="M108 420q-6-70 6-128l10 1q-10 60-4 127z" fill="#431407"/>${[-75,-40,-10,20,50,80].map(a=>`<path d="M118 294q30-28 66-6q-34-6-66 6z" transform="rotate(${a-60} 118 294)" fill="#14532d"/>`).join('')}
+<path d="M470 420v-70h20v-24q22-34 44 0v24h20v70z" fill="#431407"/><path d="M572 420V290h16V420zM568 290l12-30l12 30z" fill="#431407"/><path d="M503 420v-32q9-18 18 0v32z" fill="#fbbf24"/>
+<text x="330" y="235" text-anchor="middle" font-size="86" font-weight="800" fill="#fff" direction="rtl">لغة الضاد</text>`;
+const UC=['#6366f1','#0ea5e9','#10b981','#f59e0b'];
+const nGames=()=>LES.filter(l=>st.games[l.id]).length,star=n=>'⭐'.repeat(n);
+function renderGames(){
+  const n=nGames();
+  return `<div class="lhead"><div class="num">التدريب</div><h1>🧩 نشاط</h1><div class="ar">لكل درس لعبة قصيرة. كلما أنهيت لعبة انكشفت قطعة من اللوحة، فاكشف الصورة كاملة.</div><div class="pl"><b>كشفت ${n} من ${LES.length} قطعة</b>${simpleBar(n/LES.length*100)}</div></div>
+  ${n===LES.length?'<div class="fin"><div class="em">🏆</div><h2>اكتملت اللوحة!</h2><p>أنهيت أنشطة كل الدروس.</p></div>':''}
+  <div class="board"><svg viewBox="-4 -4 708 508" role="group" aria-label="لوحة الأنشطة">${PIC}${LES.map((l,i)=>{const d=!!st.games[l.id],x=(PW-1-i%PW)*100+50,y=Math.floor(i/PW)*100+58;
+    return `<a href="#g-${l.id}" aria-label="${l.t}" class="pc${d?' on':''}"><title>${l.t}</title><path d="${piecePath(i)}" fill="${UC[l.ch.num-1]}"/>${d?'':`<text x="${x}" y="${y}" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" direction="ltr">${l.no}</text>`}</a>`}).join('')}</svg></div>`+
+  '<div class="grid g2">'+CH.map(c=>`<div class="chcard"><div class="top"><span class="cn" style="background:${UC[c.num-1]};color:#fff">${c.num}</span><b>${c.icon} ${c.title}</b></div><div style="margin-top:8px">`+
+   c.lessons.map(l=>`<a class="row" href="#g-${l.id}"><span class="n">${l.no}</span><span class="tt">${l.t}</span><small>${st.games[l.id]?star(st.games[l.id]):KN[GM[l.id][0].k]}</small></a>`).join('')+'</div></div>').join('')+'</div>';
+}
+let G=null;
+const mk=(c,h,t)=>{const e=document.createElement(t||'div');e.className=c;if(h!==undefined)put(e,h);return e};
+const btn=(c,h,f)=>{const b=mk(c,h,'button');b.type='button';b.onclick=f;return b};
+const miss=(...els)=>{G.miss++;els.forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')})};
+function renderGame(l){
+  G={l,r:0,miss:0};
+  return `<div class="lhead"><div class="num">نشاط الدرس ${l.no}</div><h1>${l.t}</h1><div class="pl" id="gp"></div></div><div class="game" id="game"></div>`;
+}
+function gRound(){
+  const R=GM[G.l.id],d=R[G.r],box=$('game');box.innerHTML='';
+  put($('gp'),`<b>الجولة ${G.r+1} من ${R.length}</b>`+simpleBar(G.r/R.length*100));
+  box.append(mk('gt',`<span class="tag">${KN[d.k]}</span> ${d.t}`));
+  const area=mk('ga '+d.k);box.append(area);box.append(Object.assign(mk('gm'),{id:'gm'}));$('gm').setAttribute('role','status');
+  PLAY[d.k](d,area);
+}
+const say=(t,c)=>{put($('gm'),t);$('gm').className='gm '+(c||'')};
+function gDone(t){
+  say('✔ '+(t||'أحسنت!'),'g');$('game').classList.add('ok');
+  later(()=>{$('game').classList.remove('ok');G.r++;if(G.r<GM[G.l.id].length)return gRound();
+    const id=G.l.id,s=G.miss===0?3:G.miss<4?2:1,first=!st.games[id];st.games[id]=Math.max(s,st.games[id]||0);save();
+    const nx=LES.find(l=>!st.games[l.id]);put($('gp'),`<b>اكتمل النشاط</b>`+simpleBar(100));
+    put($('game'),`<div class="fin"><div class="em">${star(s)}</div><h2>${s===3?'ممتاز، بلا أخطاء!':'أحسنت!'}</h2><p>${first?'انكشفت قطعة جديدة من اللوحة.':'أعدت هذا النشاط.'} ${nx?`كشفت ${nGames()} من ${LES.length}.`:'اكتملت اللوحة كلها 🏆'}</p><a class="btn go" href="#${nx?'g-'+nx.id:'games'}">${nx?'النشاط التالي ←':'شاهد اللوحة'}</a> <a class="btn nav" href="#games">🧩 اللوحة</a> <a class="btn nav" href="#${id}">📖 الدرس</a> <button class="btn nav" onclick="draw()">↺ إعادة</button></div>`);
+  },1300);
+}
+const PLAY={
+sort(d,a){
+  let sel=null,n=d.i.length;const pool=mk('pool'),bs=mk('bks');a.append(pool,bs);say('اضغط على الكلمة ثم على صندوقها، أو اسحبها إليه.');
+  const pick=t=>{pool.querySelectorAll('.tk').forEach(x=>x.classList.toggle('sel',x===t));sel=t};
+  const drop=(i,b)=>{if(!sel)return say('اختر كلمة أولاً.');const t=sel;
+    if(+t.dataset.b===i){pick(null);t.disabled=true;t.draggable=false;t.classList.remove('shake');b.querySelector('.in').append(t);say('✔ صحيح','g');if(!--n)gDone()}
+    else{miss(t);say('✘ ليست هنا، حاول مرة أخرى.','r')}};
+  shuf(d.i).forEach(([w,i])=>{const t=btn('tk',w,()=>pick(t));t.dataset.b=i;t.draggable=true;t.ondragstart=e=>{pick(t);e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move'};pool.append(t)});
+  d.b.forEach((h,i)=>{const b=mk('bk'),hb=btn('bh',h,e=>{e.stopPropagation();drop(i,b)});b.append(hb,mk('in'));b.onclick=()=>drop(i,b);
+    b.ondragover=e=>{e.preventDefault();b.classList.add('ov')};b.ondragleave=()=>b.classList.remove('ov');b.ondrop=e=>{e.preventDefault();b.classList.remove('ov');drop(i,b)};bs.append(b)});
+},
+match(d,a){
+  const s=[null,null];let n=d.p.length;say('اضغط على عنصر من اليمين ثم على ما يناسبه من اليسار.');
+  [0,1].forEach(c=>{const col=mk('col');shuf(d.p.map((p,i)=>[p[c],i])).forEach(([w,i])=>{const t=btn('tk',w,()=>{
+    if(s[c])s[c].classList.remove('sel');s[c]=t;t.classList.add('sel');if(!s[0]||!s[1])return;
+    const [x,y]=s;s[0]=s[1]=null;x.classList.remove('sel');y.classList.remove('sel');
+    if(x.dataset.i===y.dataset.i){const k=d.p.length-n+1;[x,y].forEach(e=>{e.disabled=true;e.classList.add('hit');e.append(mk('no',''+k,'span'))});say('✔ صحيح','g');if(!--n)gDone()}
+    else{miss(x,y);say('✘ لا يتوافقان.','r')}});t.dataset.i=i;col.append(t)});a.append(col)});
+},
+mem(d,a){
+  let up=[],n=d.p.length,busy=false;const seen=new Set();say('اقلب بطاقتين في كل مرة وابحث عن الزوج.');
+  shuf(d.p.flatMap((p,i)=>p.map(w=>[w,i]))).forEach(([w,i],pos)=>{const t=btn('cd','؟',()=>{
+    if(busy||up.includes(t)||t.disabled)return;put(t,w);t.classList.add('up');up.push(t);if(up.length<2)return;
+    const [x,y]=up,known=seen.has(x)&&seen.has(y);seen.add(x);seen.add(y);
+    if(x.dataset.i===y.dataset.i){up=[];[x,y].forEach(e=>{e.disabled=true;e.classList.add('hit')});say('✔ زوج صحيح','g');if(!--n)gDone()}
+    else{busy=true;if(known)miss(x,y);say('✘ ليسا زوجاً.','r');setTimeout(()=>{[x,y].forEach(e=>{e.classList.remove('up');put(e,'؟')});up=[];busy=false},1100)}});
+    t.dataset.i=i;t.setAttribute('aria-label','بطاقة '+ar(pos+1));a.append(t)});
+},
+build(d,a){
+  const line=mk('line'),pool=mk('pool');a.append(line,pool);say('اضغط على الكلمات بالترتيب. اضغط على كلمة في السطر لإرجاعها.');
+  let o;do o=shuf(d.w);while(o.join()===d.w.join());
+  o.forEach(w=>{const t=btn('tk',w,()=>{if(t.parentNode===line)return pool.append(t);line.append(t);if(pool.children.length)return;
+    if([...line.children].map(x=>x.dataset.w).join('|')===d.w.join('|')){[...line.children].forEach(x=>x.disabled=true);gDone(d.w.join(' '))}
+    else{miss(line);say('✘ الترتيب غير صحيح، حاول مرة أخرى.','r');[...line.children].forEach(x=>pool.append(x))}});t.dataset.w=w;pool.append(t)});
+},
+lock(d,a){
+  say('غيّر كل قرص بالسهمين ثم افتح القفل.');const row=mk('dials');if(d.pre)row.append(mk('pre',d.pre));
+  const D=d.d.map(o=>({o:shuf(o),i:0,c:o[0]}));if(D.every(x=>x.o[x.i]===x.c))D[0].i=1;
+  D.forEach(x=>{const w=mk('dl'),v=mk('dv'),show=()=>put(v,x.o[x.i]),mv=s=>()=>{x.i=(x.i+s+x.o.length)%x.o.length;show()};
+    const up=btn('da','▲',mv(1)),dn=btn('da','▼',mv(-1));up.setAttribute('aria-label','الخيار التالي');dn.setAttribute('aria-label','الخيار السابق');v.setAttribute('aria-live','polite');show();w.append(up,v,dn);row.append(w)});
+  const b=btn('btn go','🔓 افتح القفل',()=>{const k=D.filter(x=>x.o[x.i]===x.c).length;
+    if(k===D.length){b.disabled=true;row.querySelectorAll('.da').forEach(e=>e.disabled=true);gDone((d.pre?d.pre+' ':'')+d.d.map(o=>o[0]).join(' '))}else{miss(row);say(`✘ ما زال مغلقاً. الأقراص الصحيحة: ${k} من ${D.length}`,'r')}});
+  a.append(row,b);
+},
+pop(d,a){
+  say('اضغط على البالون الذي يحمل الإجابة الصحيحة.');const q=mk('pq',d.q),sky=mk('bls');a.append(q,sky);
+  shuf(d.o).forEach((w,i)=>{const b=btn('bl c'+i,w,()=>{if(w===d.o[0]){sky.querySelectorAll('.bl').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('gone')});b.classList.add('win');put(q,d.f);gDone(d.f)}
+    else{G.miss++;b.disabled=true;b.classList.add('gone');say('✘ ليس هذا البالون.','r')}});b.style.animationDelay=(-i*.9)+'s';sky.append(b)});
+},
+hunt(d,a){
+  let n=d.w.filter(x=>x[1]).length;const left=()=>`بقي ${n}`;say('عدد الأهداف: '+n);
+  shuf(d.w).forEach(([w,y])=>{const t=btn('tk',w,()=>{t.disabled=true;if(y){t.classList.add('hit');n--;if(n)say('✔ صيد موفق، '+left(),'g');else gDone('اصطدت كل الأهداف!')}else{miss(t);t.classList.add('bad');say('✘ ليست هدفاً، '+left(),'r')}});a.append(t)});
+}};
+
+/* ===== التوجيه ===== */
+let last;
+const here=()=>location.hash.slice(1)||'home';
+function draw(){
+  const h=here(),l=LES.find(x=>x.id===h),g=LES.find(x=>'g-'+x.id===h),u=/^exam-u([1-4])$/.exec(h);
+  clearTimeout(tick);curQs=l?l.qs:[];G=null;
+  const page=l?renderLesson(l):g?renderGame(g):u?renderExam(+u[1]):h==='exam'?renderExamHome():h==='review'?renderReview():h==='games'?renderGames():renderHome();
+  view.innerHTML=ar(md((trail.length>1||h!=='home'?'<button class="back" onclick="goBack()">→ رجوع</button>':'')+page));
+  if(l&&l.after)l.after();if(g)gRound();
+  score();renderSide(h);paint();
+}
+function route(){
+  const h=here();
+  if(XM&&h!=='exam-u'+XM.u){try{history.pushState(null,'','#exam-u'+XM.u)}catch(e){location.hash='exam-u'+XM.u}if(navOpen())closeNav();else askLeave(h);return}
+  if(trail[trail.length-2]===h)trail.pop();else if(trail[trail.length-1]!==h)trail.push(h);
+  draw();document.body.classList.remove('nav');
+  const a=document.querySelector('.les.act');if(a)a.scrollIntoView({block:'nearest'});
+  if(last!==h)window.scrollTo(0,0);last=h;
+}
+save();addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
