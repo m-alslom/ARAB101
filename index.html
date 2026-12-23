@@ -230,6 +230,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #81
 
 .uni{font-size:19px;font-weight:600;color:#3730a3;margin-bottom:8px}
 .ainote{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:8px 14px;font-size:16px}
+.bn{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.bn button{border:1px solid var(--line);background:#fff;color:#334155;border-radius:10px;padding:4px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.bsec{scroll-margin-top:80px}
+.qq.bankq .opt{opacity:1!important;color:var(--ink);cursor:default}
+.ref{margin-top:10px;font-size:14px;line-height:1.8;color:var(--mute)}.ref a{color:#3730a3;text-decoration:underline;text-underline-offset:3px}
+.hint{margin-top:14px}.hint .btn{background:#fef3c7;color:#78350f}
+.hint p{margin:0;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:8px 14px;font-size:16.5px}
 /* iPhone و iPad */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
@@ -741,19 +748,20 @@ const qn=n=>n===0?'بلا أسئلة':n===1?'سؤال واحد':n===2?'سؤال�
 function renderSide(cur){
   $('side').innerHTML=ar(`<div class="brand"><button class="back${trail.length>1||cur!=='home'?'':' only'}" onclick="sideBack()">→ رجوع</button><b>اللغة العربية 1</b><small>جامعة الأعمال والتكنولوجيا</small><div style="font-size:14px;margin-top:4px;display:flex;justify-content:space-between"><span>نسبة الإنجاز</span>${pct('all')}</div>${bar('all')}</div>
   <a class="navhome${cur==='home'?' act':''}" href="#home">🏠 الصفحة الرئيسية</a><div class="navt">التدريب</div>`+
-  [['review','🔁 مراجعة'],['exam','📝 ابدأ اختبار'],['games','🧩 نشاط']].map(x=>`<a class="navhome tr${cur===x[0]||x[0]==='exam'&&cur.startsWith('exam')||x[0]==='games'&&cur.startsWith('g-')?' act':''}" href="#${x[0]}">${x[1]}</a>`).join('')+'<div class="navt">المواضيع</div>'+
+  [['review','🔁 مراجعة'],['exam','📝 ابدأ اختبار'],['games','🧩 نشاط']].map(x=>`<a class="navhome tr${cur===x[0]||x[0]==='exam'&&cur.startsWith('exam')||x[0]==='games'&&cur.startsWith('g-')?' act':''}" href="#${x[0]}">${x[1]}</a>`).join('')+`<div class="navt">بنك الأسئلة</div><a class="navhome tr${cur==='bank'?' act':''}" href="#bank">📖 تصفح بنك الأسئلة</a><div class="navt">المواضيع</div>`+
   CH.map(c=>`<details class="chap"${c.lessons.some(l=>l.id===cur)?' open':''}><summary><span class="cn" data-s="u${c.num}">${c.num}</span><span class="ct"><b>${c.title}</b>${bar('u'+c.num)}</span><small>${pct('u'+c.num)}</small></summary>`+
     c.lessons.map(l=>`<a class="les${cur===l.id?' act':''}" href="#${l.id}"><span class="dot" data-s="${l.id}"></span><span class="ln">${l.no}</span><span>${l.t}</span></a>`).join('')+'</details>').join(''));
 }
 function renderHome(){
   return `<div class="hero"><h1 style="margin-bottom:0">اللغة العربية 1</h1><div class="uni">جامعة الأعمال والتكنولوجيا</div>
-  <p>موقع لمراجعة مقرر اللغة العربية قبل الاختبار النهائي. تجد فيه شرحاً مختصراً لـ${LES.length} درساً مرتبة حسب المنهج ومع كل درس أسئلته، ومراجعة لأسئلة البنك الـ${BANK.length}، واختباراً بدرجة لكل موضوع، ونشاطاً تفاعلياً لكل درس.</p>
+  <p>موقع لمراجعة مقرر اللغة العربية قبل الاختبار النهائي. تجد فيه شرحاً مختصراً لـ${LES.length} درساً مرتبة حسب المنهج ومع كل درس أسئلته، وبنك الأسئلة كاملاً بحلوله، ومراجعة لأسئلته الـ${BANK.length} مع تلميحات، واختباراً بدرجة لكل موضوع، ونشاطاً تفاعلياً لكل درس.</p>
   <p class="ainote"><b>🤖 عن الإجابات:</b> بنك الأسئلة لا يحتوي على مفتاح حل، لذلك أجاب عن أسئلته نموذج ذكاء اصطناعي بعد اطلاعه على مقرر المادة. الإجابات ليست رسمية وقد يقع فيها خطأ، فإذا شككت في إجابة فارجع إلى المقرر أو اسأل أستاذ المادة.</p>
   <div style="margin-top:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div><small style="display:block">نسبة الإنجاز</small><span class="big pct" data-v="all"></span></div><div class="pbar" data-s="all" style="flex:1;min-width:200px;height:16px"></div></div>
   <small style="color:var(--mute)">الأخضر الواضح إجاباتك الصحيحة، والأخضر الخافت كل ما أجبت عنه.</small></div>`+
   S('🏋️','التدريب')+`<div class="grid g3"><a class="tcard" href="#review"><b>🔁 مراجعة</b><small>أسئلة البنك بترتيب عشوائي حتى تتقنها كلها</small><span class="pct">أكملت ${st.rev.ok.length} من ${BANK.length}</span></a>
   <a class="tcard" href="#exam"><b>📝 ابدأ اختبار</b><small>اختر موضوعاً وتُرصد درجتك</small><span class="pct">اختبرت ${Object.keys(st.exam).length} من ${CH.length}</span></a>
   <a class="tcard" href="#games"><b>🧩 نشاط</b><small>ألعاب قصيرة تكشف لوحة مخفية</small><span class="pct">كشفت ${nGames()} من ${LES.length}</span></a></div>`+
+  S('🗂️','بنك الأسئلة')+`<a class="tcard" href="#bank"><b>📖 تصفح بنك الأسئلة</b><small>الأسئلة الـ${BANK.length} محلولة بترتيب الملف الأصلي، ومع كل سؤال درسه وصفحته في المذكرة</small></a>`+
   S('📚','المواضيع','مرقّمة بترتيب المنهج')+'<div class="grid g2">'+
   CH.map(c=>`<div class="chcard"><div class="top"><span class="cn" data-s="u${c.num}">${c.num}</span><div style="flex:1"><b>${c.icon} ${c.title}</b></div>${pct('u'+c.num)}</div>${bar('u'+c.num)}<div style="margin-top:8px">`+
     c.lessons.map(l=>`<a class="row" href="#${l.id}"><span class="n">${l.no}</span><span class="tt">${l.t}</span><small>${qn(l.qs.length)}</small><span class="dot" data-s="${l.id}"></span></a>`).join('')+'</div></div>').join('')+'</div>'+
@@ -796,6 +804,116 @@ let tick;                                   /* مؤقت الانتقال للس�
 const later=(f,ms)=>{clearTimeout(tick);tick=setTimeout(f,ms)};
 const src=id=>{const [b,n]=id.split('-');return (b==='1'?'البنك الأول':'البنك الثاني (شواهد)')+': رقم '+n+(Q[id].ed?' (معدّل)':'')};
 
+/* ===== بنك الأسئلة: لكل سؤال [صفحة المذكرة، التلميح] ===== */
+const BK={
+'1-1':['20 و39','اسأل نفسك عن كل نوع: هل يتغير آخره إذا تغيّرت الجملة؟ واحذر الخيارات التي تعمّم على نوع كامل.'],
+'1-2':['38','قارن حركة آخر الكلمة في الأمثلة الثلاثة: هل بقيت كما هي؟'],
+'1-3':['39','ضع كل كلمة في ثلاث جمل مختلفة، وراقب أيها تتبدل حركة آخرها.'],
+'1-4':['21','هل تعرف أي طالب أو أي مدينة يقصد المتكلم؟'],
+'1-5':['22','الأولى اسم مكان بعينه، والثانية انظر إلى الحرف الذي سبقها.'],
+'1-6':['22','هما كلمتان لا واحدة. من أين أخذت الأولى تعريفها؟'],
+'1-7':['22','أيها لا تستطيع أن تنطقه وحده في بداية الكلام؟'],
+'1-8':['25','تذكّر مثال (في بيتِنا ضيفٌ): ما نوع كل طرف فيه؟'],
+'1-9':['25','احذف المبتدأ، وانظر بأي نوع من الكلمات يبدأ الباقي.'],
+'1-10':['25','بعد (المكتبُ) كلمتان إحداهما تخبر عن الأخرى. ماذا تكوّنان معاً؟'],
+'1-11':['27','هذه الأداة تغيّر حركة واحد من الركنين وتترك الآخر. أيهما الأقرب إليها؟'],
+'1-12':['27','(أصبح) تعمل عكس عمل (إنّ).'],
+'1-13':['27','ثلاث من هذه الأدوات حروف من عائلة واحدة. ابحث عن الغريبة.'],
+'1-14':['29','فكّر في (نامَ خالدٌ): هل تحتاج الجملة إلى شيء بعدها؟'],
+'1-15':['29','ابحث عن فعل فيه عطاء: من أخذ؟ وماذا أخذ؟'],
+'1-16':['30','انظر إلى آخر حرف في الفعل: هل هو من (ا، و، ي)؟'],
+'1-17':['32','أعد الفعل إلى أصله بدون (لم)، وقارن آخره بما في الجملة.'],
+'1-18':['32','أصل الفعل (يقوم). هل الحرف المحذوف في آخره أم في وسطه؟ وما حركة الميم الآن؟'],
+'1-19':['31','لا يوجد جازم قبل (تفز) مباشرة. ما علاقتها بـ(لا تكذب)؟'],
+'1-20':['33','نوع الجملة تحدده الكلمة التي تبدأ بها.'],
+'1-21':['35','خطوتان: غيّر حركات الفعل الماضي، ثم اسأل: ما إعراب ما ينوب عن الفاعل؟'],
+'1-22':['34','ليس في الجملة مفعول به. ما الذي بقي بعد الفعل؟'],
+'1-23':['36','الكلمة من لفظ الفعل نفسه. وماذا تفيد صيغة المثنى فيها؟'],
+'1-24':['36','جرّب أن تسأل: لماذا صفّقتُ؟'],
+'1-25':['36','ثلاث جمل تجيب عن (أين؟)، وواحدة تجيب عن (متى؟).'],
+'1-26':['51','قل بنفسك: جاءت امرأة واحدة. أيهما جاء أولاً؟ وهل اختلفا؟'],
+'1-27':['52','حدد جنس المفرد (مجلة) أولاً، ثم تذكّر علاقة هذا العدد بمعدوده، وهل معدوده مفرد أم جمع.'],
+'1-28':['53','(كوكب) مذكر. هل هذا العدد يوافق معدوده أم يخالفه؟ وتأكد من الجزأين.'],
+'1-29':['53','حدد جنس (عين)، ثم اسأل عن موقع العدد: هل هو الذي قام بالانفجار؟'],
+'1-30':['54','(فتاة) مؤنثة. الجزآن لا يتصرفان بالطريقة نفسها معها.'],
+'1-31':['55','جرّب: عشرون رجلاً، عشرون امرأة. ماذا تغيّر في العدد؟'],
+'1-32':['56','الجزء الأول هنا من عائلة الواحد والاثنين، والعدد مبتدأ مؤخر.'],
+'1-33':['57','الجزء الأول من عائلة ثلاثة إلى تسعة، والعدد مبتدأ مؤخر.'],
+'1-34':['58','جرّب: مئة رجل، مئة امرأة. راقب شكل العدد، ثم حركة آخر المعدود.'],
+'1-35':['59','عامل (بضع) كأنها (ثلاث) في العدد ثلاثة عشر، وتذكّر جنس (مسألة).'],
+'1-36':['64 – 65','أدخل حرف الواو على كل كلمة، واسمع: أين يبقى صوت الهمزة واضحاً؟'],
+'1-37':['64','قل: وأكتبُ. هل اختفى صوت الهمزة؟'],
+'1-38':['66','في كلمة (سُئِلَ) اجتمعت حركتان، فأيهما فازت؟ ابدأ الترتيب بها.'],
+'1-39':['66','انطق الكلمة ببطء: ما حركة الميم؟ وهل على الهمزة نفسها حركة؟'],
+'1-40':['66','انظر إلى الحرف الذي قبل الهمزة مباشرة في الكلمتين.'],
+'1-41':['66','هي مثل حالة (قراءة)، لكن حرف العلة الذي قبلها مختلف.'],
+'1-42':['67','حركة آخر الكلمة تتغير مع الإعراب، فهل يتغير رسم الهمزة في (شاطئ) معها؟'],
+'1-43':['67','انطق الحرف الذي يسبق الهمزة الأخيرة في كل كلمة: اللام ثم الطاء.'],
+'1-44':['67','هل يتصل الحرف الذي قبل الهمزة بما بعده؟ جرّب مع الياء ثم مع الزاي.'],
+'1-45':['68','السؤال نفسه ذكر السبب: ما الحرف الذي يسبق الهمزة هنا؟ فهل نضيف مثله بعدها؟'],
+'2-1':['39','أي هذه الكلمات لا يتغير آخرها مهما تغيّر موقعها؟ فكّر في نوع كل اسم.'],
+'2-2':['22','ماذا يفعل المتكلم بيده غالباً عندما يقول هذه الكلمة؟'],
+'2-3':['22','هو اسم شخص بعينه.'],
+'2-4':['21','هل حدّد الحديث أي خير بالضبط؟ لاحظ التنوين أيضاً.'],
+'2-5':['22','أصل الكلمة (يدان). لماذا حُذفت نونها؟ انظر إلى ما بعدها.'],
+'2-6':['22','هذه الكلمة لا يكتمل معناها إلا بالجملة التي بعدها.'],
+'2-7':['39','حدد زمن الفعل أولاً: هل هو طلب؟ ثم تذكّر: هل يتغير آخر هذا النوع؟'],
+'2-8':['25','المبتدأ لفظ الجلالة. ما نوع أول كلمة بعده؟'],
+'2-9':['25','ما نوع الكاف في أول الكلمة؟'],
+'2-10':['25','انظر إلى (عليمٌ): هل هي معرّفة؟ ثم بماذا بدأت الآية؟'],
+'2-11':['27','اقرأ حركة آخر الكلمتين في الآية، واربطها بعمل (إنّ).'],
+'2-12':['27','(كنتم) فيها فعل ناسخ وضمير متصل به. ما الركن الذي بقي؟'],
+'2-13':['27','(ليس) تقبل تاء التأنيث: ليست. فهل هي حرف أم فعل؟'],
+'2-14':['29','هل تستطيع أن تسأل بعد الفعل: أشرقت ماذا؟'],
+'2-15':['29','الرزق فيه عطاء: من رُزق؟ وماذا رُزق؟'],
+'2-16':['49','السؤال أعطاك الأصل. قارن بين آخر الأصل وآخر الفعل في الآية.'],
+'2-17':['46 – 47','أصل الفعل (تفعلون). ما الذي نقص منه؟'],
+'2-18':['36','جرّب أن تسأل: لماذا صام؟'],
+'2-19':['36','قارن حروف (حبًّا) بحروف الفعل (تحبون)، ثم انظر ماذا أضافت (جمًّا).'],
+'2-20':['33','جزّئ الفعل: أنزل + ... ما الذي التصق بآخره؟'],
+'2-21':['34','هل الإنسان هو الذي خَلَق أم الذي خُلِق؟'],
+'2-22':['32','الفعل قبل الجزم (تتجسسون). ماذا تغيّر في آخره؟'],
+'2-23':['33','ما نوع أول كلمة في (النملُ دخلوا)؟'],
+'2-24':['32','ما عمل (لا) التي نطلب بها ترك الشيء؟'],
+'2-25':['36','(غدًا) تجيب عن أي سؤال: ماذا؟ لماذا؟ متى؟'],
+'2-26':['51','لاحظ ترتيب الكلمتين في (إلهين اثنين)، ثم قارن بين آخريهما.'],
+'2-27':['52','السؤال أعطاك المفرد (ليلة). حدد جنسه، وتذكّر قاعدة هذه المجموعة من الأعداد.'],
+'2-28':['53','اقرأ الحركة على آخر (أحد) وآخر (عشر)، ثم انظر إلى تنوين (كوكبًا).'],
+'2-29':['53','ما الكلمة التي تُرفع بالألف وتدل على اثنين؟'],
+'2-30':['54','قارن: تسعة فيها تاء، وعشر بلا تاء، و(ملك) مذكر. من وافق ومن خالف؟'],
+'2-31':['55','(واعدنا موسى) أخذت مفعولها الأول. ما الذي وُعد به؟'],
+'2-32':['57','حدد جنس (نعجة)، ثم انظر: هل العدد (تسع) يمشي معه أم عكسه؟'],
+'2-33':['58','انظر إلى أمرين في (سنةٍ): هل هي واحدة أم أكثر؟ وما حركة آخرها؟'],
+'2-34':['59','(بضع) تدل على عدد قليل غير محدد. أي مجموعة تناسب هذا المعنى؟'],
+'2-35':['59','حدد جنس (شعبة)، ثم تذكّر كيف نعامل (بضع).'],
+'2-36':['64','أدخل الواو أو الفاء على الكلمات، وابحث عن اللتين يختفي فيهما صوت الهمزة.'],
+'2-37':['64','عُدّ حروف الفعل (أعطى).'],
+'2-38':['64','احذف واو الجماعة، ثم عُدّ حروف (استغفر).'],
+'2-39':['66','ما حركة الميم الأولى؟ وهل على الهمزة نفسها حركة؟'],
+'2-40':['66','انطق (سَأَلَ) ببطء، وانتبه إلى حركة السين وحركة الهمزة.'],
+'2-41':['67','ما الحرف الذي يسبق الهمزة؟ وهل يقبل هذا الحرف حركة؟'],
+'2-42':['67','انطق حرف الجيم في الكلمة: بأي حركة نطقته؟'],
+'2-43':['67','انطق اللام الثانية: بأي حركة نطقتها؟'],
+'2-44':['67','انطق (شَيْء) وتوقف عند الحرف الأوسط: هل عليه حركة؟'],
+'2-45':['68','تخيّل الكلمة لو كتبنا بعد الهمزة ألفاً: ماذا سيكون قبلها وبعدها؟']
+};
+const BPARTS=['الكلمة العربية (المعرب والمبني، النكرة والمعرفة)','الجملة الاسمية والنواسخ','الجملة الفعلية، المضارع، الفاعل، والمفاعيل','العدد والمعدود','الهمزات (الوصل والقطع، المتوسطة، المتطرفة)'],
+BFROM=[1,8,14,26,36],BNAME=['البنك الأول: الأسئلة والتطبيقات العامة','البنك الثاني: شواهد من القرآن الكريم والسنة النبوية'];
+const lesOf=id=>LES.find(l=>l.qs.includes(id));
+function bankItem(id){const q=Q[id],l=lesOf(id);
+  return `<div class="qq answered bankq"><div class="meta"><span class="tag b${id[0]}">سؤال ${id.split('-')[1]}${q.ed?' (معدّل لغوياً)':''}</span></div><div class="qtext">${q.q}</div><div class="opts">`+
+  q.o.map((o,i)=>`<div class="opt${i===q.a?' right':''}"><span class="L">${LET[i]}</span><span>${o}</span></div>`).join('')+
+  `</div><div class="exp"><span class="vd ok">✔ الإجابة: ${LET[q.a]}</span>${q.ex}</div><div class="ref">📖 الوحدة ${ORDF[l.ch.num-1]} (${l.ch.title}) · درس: <a href="#${l.id}">${l.t}</a> · صفحة ${BK[id][0]} في المذكرة</div></div>`}
+const jump=k=>$(k).scrollIntoView({block:'start'});
+function renderBank(){
+  return `<div class="lhead"><div class="num">بنك الأسئلة</div><h1>📖 تصفح بنك الأسئلة</h1><div class="ar">الأسئلة الـ${BANK.length} كاملة مع حلولها، بترتيب الملف الأصلي وترتيب خياراته.</div></div>`+
+  C('warn','🤖','عن الحلول','الحلول من نموذج ذكاء اصطناعي وليست رسمية. رقم الصفحة هو رقمها في ملف PDF للمذكرة، ورقم الوحدة حسب ترقيم هذا الموقع.')+
+  [1,2].map(b=>`<div class="bsec" id="b${b}">`+S(b===1?'①':'②',BNAME[b-1],'اضغط على القسم لتنتقل إليه')+'<div class="bn">'+BPARTS.map((t,i)=>`<button type="button" onclick="jump('b${b}p${i}')">${t.split(' (')[0]}</button>`).join('')+'</div></div>'+
+   BPARTS.map((t,i)=>{let h=`<h3 class="bsec" id="b${b}p${i}">القسم ${ORD[i]}: ${t}</h3>`;for(let n=BFROM[i];n<(BFROM[i+1]||46);n++)h+=bankItem(b+'-'+n);return h}).join('')).join('')+
+  `<div style="text-align:center;margin:20px 0"><button class="btn sm" onclick="window.scrollTo(0,0)">↑ إلى الأعلى</button></div>`;
+}
+function showHint(id){put($('hint'),`<p>💡 ${BK[id][1]}</p>`)}
+
 /* ---------- المراجعة ---------- */
 let lastRev;
 function renderReview(){
@@ -806,7 +924,7 @@ function renderReview(){
   if(!left.length)return head+`<div class="fin"><div class="em">🎉</div><h2>أكملت كل أسئلة البنك</h2><p>أجبت عن ${BANK.length} سؤالاً إجابة صحيحة.</p>${reset}</div>`;
   const pool=left.length>1?left.filter(k=>k!==lastRev):left,id=pool[Math.floor(Math.random()*pool.length)],q=Q[id];lastRev=id;
   return head+`<div class="qq" id="tq"><div class="meta"><span class="tag b${id[0]}">${src(id)}</span>${st.rev.bad.includes(id)?'<span class="tag again">سؤال معاد</span>':''}</div><div class="qtext">${q.q}</div><div class="opts">`+
-   mixOf(id).map((k,i)=>`<button class="opt" data-k="${k}" onclick="revAns('${id}',${k})"><span class="L">${LET[i]}</span><span>${q.o[k]}</span></button>`).join('')+`</div></div><div style="text-align:center">${reset}</div>`;
+   mixOf(id).map((k,i)=>`<button class="opt" data-k="${k}" onclick="revAns('${id}',${k})"><span class="L">${LET[i]}</span><span>${q.o[k]}</span></button>`).join('')+`</div><div class="hint" id="hint" role="status"><button type="button" class="btn sm" onclick="showHint('${id}')">💡 تلميح</button></div></div><div style="text-align:center">${reset}</div>`;
 }
 function mark(k,a){$('tq').classList.add('answered');$('tq').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===a)b.classList.add('right');else if(+b.dataset.k===k)b.classList.add('wrong')})}
 function revAns(id,k){
@@ -981,7 +1099,7 @@ const here=()=>location.hash.slice(1)||'home';
 function draw(){
   const h=here(),l=LES.find(x=>x.id===h),g=LES.find(x=>'g-'+x.id===h),u=/^exam-u([1-4])$/.exec(h);
   clearTimeout(tick);curQs=l?l.qs:[];G=null;
-  const page=l?renderLesson(l):g?renderGame(g):u?renderExam(+u[1]):h==='exam'?renderExamHome():h==='review'?renderReview():h==='games'?renderGames():renderHome();
+  const page=l?renderLesson(l):g?renderGame(g):u?renderExam(+u[1]):h==='exam'?renderExamHome():h==='review'?renderReview():h==='games'?renderGames():h==='bank'?renderBank():renderHome();
   view.innerHTML=ar(md((trail.length>1||h!=='home'?'<button class="back" onclick="goBack()">→ رجوع</button>':'')+page));
   if(l&&l.after)l.after();if(g)gRound();
   score();renderSide(h);paint();
